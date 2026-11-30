@@ -1,0 +1,95 @@
+<section class="view" data-view="hesap" hidden>
+        <div class="page-head">
+          <div>
+            <h1>Hesabım</h1>
+            <p>Profilini, güvenliğini ve açık oturumlarını yönet.</p>
+          </div>
+          <div class="page-actions"><button type="button" class="btn outline" id="ac-out">Çıkış yap</button></div>
+        </div>
+        <div class="two">
+          <div class="subnav" role="tablist" aria-label="Hesap bölümleri">
+            <button type="button" role="tab" data-tab="profil" aria-selected="true"><i data-i="user"></i>Profil</button>
+            <button type="button" role="tab" data-tab="guvenlik" aria-selected="false"><i data-i="shield"></i>Güvenlik</button>
+            <button type="button" role="tab" data-tab="oturumlar" aria-selected="false"><i data-i="monitor"></i>Oturumlar</button>
+          </div>
+          <div>
+            <div class="stack" data-panel="profil">
+              <form id="profile-form" class="card" novalidate>
+                <div class="card-h"><h2>Profil</h2><p>Adın ve iletişim bilgilerin stüdyo ekibine görünür.</p></div>
+                <div class="card-c">
+                  <div class="photo">
+                    <span class="avatar lg">AY</span>
+                    <div style="display:flex;gap:8px"><button type="button" class="btn outline sm">Fotoğraf yükle</button><button type="button" class="btn ghost sm">Kaldır</button></div>
+                    <span class="hint">PNG, JPEG veya WebP, en fazla 1 MB.</span>
+                  </div>
+                  <div class="form-grid">
+                    <div class="field"><label class="label" for="f-ad">Ad</label><input class="input" id="f-ad" value="Ayşe" autocomplete="given-name"></div>
+                    <div class="field"><label class="label" for="f-soyad">Soyad</label><input class="input" id="f-soyad" value="Yılmaz" autocomplete="family-name"></div>
+                    <div class="field"><label class="label" for="f-gorunen">Görünen ad</label><input class="input" id="f-gorunen" value="Ayşe Yılmaz"></div>
+                    <div class="field"><label class="label" for="f-tel">Telefon<span class="hint">Doğrulanmadı</span></label><input class="input tnum" id="f-tel" value="+90 532 000 00 00" inputmode="tel" autocomplete="tel"></div>
+                    <div class="field span2"><label class="label" for="f-posta">E-posta<span class="badge ok"><i data-i="check"></i>Doğrulandı</span></label><input class="input" id="f-posta" value="ayse@ornek.test" readonly></div>
+                  </div>
+                </div>
+                <div class="card-f">
+                  <span class="status" id="save-status" aria-live="polite">Tüm değişiklikler kaydedildi</span>
+                  <div style="display:flex;gap:8px"><button type="button" class="btn outline" id="cancel">Vazgeç</button><button type="submit" class="btn" id="save">Değişiklikleri kaydet</button></div>
+                </div>
+              </form>
+              <div class="card" id="ac-cal"><div class="card-h"><h2>Takvim bağlantısı</h2><p id="ac-cal-p"></p></div><div class="card-c" id="ac-cal-b"></div></div>
+              <div class="card">
+                <div class="card-h"><h2>Görünüm</h2><p>Bu cihazda geçerli, ayrıca kaydetmen gerekmez.</p></div>
+                <div class="card-c">
+                  <div class="rows">
+                    <div class="row"><div><p class="t">Tema</p><p class="d">Sistem ayarını izle veya açık ya da koyu seç.</p></div>
+                      <div class="seg" role="group" aria-label="Tema"><button type="button" data-theme-set="system" aria-pressed="true">Sistem</button><button type="button" data-theme-set="light" aria-pressed="false">Açık</button><button type="button" data-theme-set="dark" aria-pressed="false">Koyu</button></div></div>
+                    <div class="row"><div><p class="t"><label for="f-dil">Dil</label></p><p class="d">Menüler ve mesajlar bu dilde gösterilir.</p></div>
+                      <select class="select" id="f-dil" style="width:11rem"><option>Türkçe</option><option>English</option></select></div>
+                    <div class="row"><div><p class="t"><label for="f-tz">Saat dilimi</label></p><p class="d">Saatler bu dilimde gösterilir. Stüdyo saati Europe/Istanbul.</p></div>
+                      <select class="select" id="f-tz" style="width:11rem"><option value="studio">Stüdyo saati</option><option value="device">Cihaz saati</option></select></div>
+                    <div class="row"><div><p class="t"><label for="f-hb">Hafta başı</label></p><p class="d">Takvim görünümlerinde haftanın ilk günü.</p></div>
+                      <select class="select" id="f-hb" style="width:11rem"><option value="1">Pazartesi</option><option value="0">Pazar</option></select></div>
+                    <div class="row"><div><p class="t"><label for="f-ol">Ölçek</label></p><p class="d">Yazı ve ögeleri büyütür.</p></div>
+                      <select class="select" id="f-ol" style="width:11rem"><option value="100">%100</option><option value="110">%110</option><option value="125">%125</option></select></div>
+                    <div class="row"><div><p class="t"><label for="f-kn">Kontrast</label></p><p class="d">Kenarlık ve ikincil metni belirginleştirir.</p></div>
+                      <select class="select" id="f-kn" style="width:11rem"><option value="std">Standart</option><option value="high">Yüksek</option></select></div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="stack" data-panel="guvenlik" hidden>
+              <div class="card">
+                <div class="card-h"><h2>Giriş ve doğrulama</h2></div>
+                <div class="card-c">
+                  <div class="rows">
+                    <div class="row"><div><p class="t">Parola</p><p class="d">Son değişiklik 3 ay önce.</p></div><button type="button" class="btn outline sm" id="ac-pw">Parolayı değiştir</button></div>
+                    <div class="row"><div><p class="t">İki adımlı doğrulama <span class="badge soft" style="margin-left:6px" id="ac-mfa-b">Kapalı</span></p><p class="d">Girişte doğrulama uygulamasından bir kod iste.</p></div><button type="button" class="btn outline sm" id="ac-mfa">Kur</button></div>
+                    <div class="row"><div><p class="t">Google hesabı <span class="badge ok" style="margin-left:6px"><i data-i="check"></i>Bağlı</span></p><p class="d">Google ile tek tıkla giriş yapabilirsin.</p></div><button type="button" class="btn danger sm">Bağlantıyı kaldır</button></div>
+                  </div>
+                </div>
+              </div>
+              <div class="card">
+                <div class="card-c"><div class="row" style="padding:0"><div><p class="t">Hesabı sil</p><p class="d">Silmeden önce etkilerini görürsün. Onay ve taze doğrulama istenir.</p></div><button type="button" class="btn danger sm" id="ac-del">Hesabı sil</button></div></div>
+              </div>
+              <div class="card"><div class="card-h"><h2>Güvenlik geçmişi</h2><p>Giriş, parola ve doğrulama olayları. Tanımadığın bir olay görürsen parolanı değiştir.</p></div><div class="card-c" id="ac-hist"></div></div>
+              <div class="card"><div class="card-h"><h2>Giriş ekranları</h2><p>Oturum açma akışının önizlemesi. Gerçek hesap yok, hepsi kurgusal.</p></div><div class="card-c" style="display:flex;gap:8px;flex-wrap:wrap"><a class="btn outline sm" href="#a-giris">Giriş</a><a class="btn outline sm" href="#a-kayit">Kayıt</a><a class="btn outline sm" href="#a-parola">Parola kurtarma</a><a class="btn outline sm" href="#a-davet">Davet kabulü</a><a class="btn outline sm" href="#a-davet-bitti">Süresi dolan davet</a></div></div>
+            </div>
+
+            <div class="stack" data-panel="oturumlar" hidden>
+              <div class="card">
+                <div class="card-h" style="display:flex;align-items:flex-start;justify-content:space-between;gap:16px"><div><h2>Açık oturumlar</h2><p>Tanımadığın bir cihaz görürsen oturumunu kapat.</p></div><button type="button" class="btn outline sm">Diğerlerini kapat</button></div>
+                <div class="card-c table-wrap">
+                  <table>
+                    <thead><tr><th>Cihaz</th><th>Son etkinlik</th><th><span class="sr-only">İşlem</span></th></tr></thead>
+                    <tbody>
+                      <tr><td><b style="font-weight:500">Chrome, Windows</b> <span class="badge solid" style="margin-left:6px">Bu cihaz</span></td><td class="muted">Şu an</td><td></td></tr>
+                      <tr data-sess="Safari, iPhone"><td><b style="font-weight:500">Safari, iPhone</b></td><td class="muted">2 saat önce</td><td><button type="button" class="btn ghost sm" data-kill>Oturumu kapat</button></td></tr>
+                      <tr data-sess="Firefox, macOS"><td><b style="font-weight:500">Firefox, macOS</b></td><td class="muted">12 gün önce</td><td><button type="button" class="btn ghost sm" data-kill>Oturumu kapat</button></td></tr>
+                    </tbody>
+                  </table>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>

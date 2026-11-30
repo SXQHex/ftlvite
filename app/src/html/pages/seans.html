@@ -1,0 +1,124 @@
+<section class="view" data-view="seans" hidden>
+        <a class="back" href="#program"><i data-i="arrowleft"></i>Ders programı</a>
+        <div class="page-head">
+          <div>
+            <h1>Arjantin tango teknik</h1>
+            <div class="badges"><span class="badge">Planlandı</span><span class="badge soft">Grup dersi</span><span class="badge soft" id="att-badge">Yoklama açık</span></div>
+          </div>
+          <div class="page-actions">
+            <button type="button" class="btn danger" id="sc-open"><i data-i="ban"></i>Seansı iptal et</button>
+            <button type="button" class="btn outline" id="edit-open"><i data-i="pencil"></i>Seansı düzenle</button>
+            <button type="button" class="btn" id="att-start"><i data-i="play"></i>Yoklamayı başlat</button>
+          </div>
+        </div>
+        <div class="card facts">
+          <div><span class="k">Tarih</span><b>4 Kasım, Çarşamba</b></div>
+          <div><span class="k">Saat</span><b class="tnum">14:30 - 15:30</b></div>
+          <div><span class="k">Süre</span><b class="tnum">60 dk</b></div>
+          <div><span class="k">Salon</span><b>Salon A</b></div>
+        </div>
+        <div class="detail">
+          <div class="card">
+            <div class="card-h" style="padding-bottom:12px;border-bottom:1px solid var(--border)">
+              <div class="tabs" role="tablist" aria-label="Seans bölümleri">
+                <button type="button" role="tab" data-stab="katilimcilar" aria-selected="true">Katılımcılar<span class="pill-n tnum" id="n-active">8</span></button>
+                <button type="button" role="tab" data-stab="yoklama" aria-selected="false">Yoklama</button>
+                <button type="button" role="tab" data-stab="bekleme" aria-selected="false">Bekleme listesi<span class="pill-n tnum" id="n-wl">3</span></button>
+              </div>
+            </div>
+            <div data-spanel="katilimcilar">
+              <div class="toolbar">
+                <div class="searchbox"><i data-i="search"></i><input class="input" id="p-search" placeholder="Üye ara" aria-label="Üye ara"></div>
+                <span class="status" id="p-count">8 kesin, 1 iptal</span>
+                <button type="button" class="btn outline sm" id="ap-open" style="margin-left:auto"><i data-i="userplus"></i>Katılımcı ekle</button>
+              </div>
+              <div class="table-wrap" style="padding:0 20px 8px">
+                <table>
+                  <thead><tr><th>Üye</th><th>Kategori</th><th>Hak</th><th>Rezervasyon</th><th>Yoklama</th></tr></thead>
+                  <tbody id="p-body"></tbody>
+                </table>
+              </div>
+            </div>
+            <div data-spanel="yoklama" hidden>
+              <div class="toolbar">
+                <span class="status" id="att-note">Yoklama seans başladığında işaretlenir.</span>
+                <span class="status tnum" id="att-sum" style="margin-left:auto"></span>
+              </div>
+              <ul class="att-list" id="att-list"></ul>
+              <div id="att-fix" hidden style="padding:0 20px 16px">
+                <div class="field"><label class="label" for="att-why">Düzeltme gerekçesi</label><textarea class="input" id="att-why" rows="2" placeholder="Örn. Üye geldi ama işaretlenmemişti"></textarea></div>
+                <p class="note" id="att-eff">Değişiklik yok.</p>
+              </div>
+              <div class="card-f">
+                <span class="status" id="att-hint">Yoklamayı kapatınca hak tüketimi uygulanır.</span>
+                <span style="display:flex;gap:8px">
+                  <button type="button" class="btn outline" id="att-edit" hidden><i data-i="pencil"></i>Yoklamayı düzenle</button>
+                  <button type="button" class="btn outline" id="att-cancel" hidden>Vazgeç</button>
+                  <button type="button" class="btn" id="att-save" hidden disabled>Düzeltmeyi kaydet</button>
+                  <button type="button" class="btn" id="att-close" disabled>Yoklamayı kapat</button>
+                </span>
+              </div>
+            </div>
+            <div data-spanel="bekleme" hidden>
+              <div class="toolbar">
+                <span class="status" id="wl-s"></span>
+                <button type="button" class="btn outline sm" id="wl-add" style="margin-left:auto"><i data-i="userplus"></i>Listeye ekle</button>
+              </div>
+              <div id="wl-off" hidden style="padding:32px 20px 40px;text-align:center">
+                <b style="font-weight:500">Bekleme listesi kapalı</b>
+                <p class="muted" style="margin:4px 0 16px">Dolu seanslarda üyeler sıraya giremez. Sırada bekleyenler korunur, liste yeniden açılınca devam eder.</p>
+                <a class="btn outline" href="#ayarlar">Ayarlar'da aç</a>
+              </div>
+              <div id="wl-on">
+                <p class="note" id="wl-banner" style="margin:0 20px 12px"></p>
+                <div class="table-wrap" style="padding:0 20px 8px">
+                  <table>
+                    <thead><tr><th style="width:44px">Sıra</th><th>Üye</th><th>Sıraya girdi</th><th>Durum</th><th></th></tr></thead>
+                    <tbody id="wl-q"></tbody>
+                  </table>
+                </div>
+                <p class="sub" style="padding:8px 20px 0">Sonuçlananlar</p>
+                <div class="table-wrap" style="padding:0 20px 8px">
+                  <table>
+                    <thead><tr><th>Üye</th><th>Sonuç</th><th>Zaman</th><th>Not</th></tr></thead>
+                    <tbody id="wl-h"></tbody>
+                  </table>
+                </div>
+                <div class="wl-demo" id="wl-demo">
+                  <p><b style="font-weight:500;color:var(--foreground)">Önizleme kontrolü.</b> Gerçek akışta bu adımları üye ve sistem yürütür. Burada yalnızca durumların nasıl göründüğünü denemek içindir.</p>
+                  <div class="row">
+                    <button type="button" class="btn outline sm" id="wl-d-open">Erkek katılımcı iptal etsin</button>
+                    <button type="button" class="btn outline sm" id="wl-d-acc">Üye kabul etsin</button>
+                    <button type="button" class="btn outline sm" id="wl-d-rej">Üye reddetsin</button>
+                    <button type="button" class="btn outline sm" id="wl-d-exp">Süre dolsun</button>
+                  </div>
+                </div>
+              </div>
+              <div class="card-f"><span class="status" id="wl-hint">Teklif süresi seans başlayınca biter. Ayarlar &gt; Rezervasyon'dan değiştirilir.</span></div>
+            </div>
+          </div>
+          <aside class="stack">
+            <div class="card">
+              <div class="card-h"><h2>Kontenjan</h2></div>
+              <div class="card-c">
+                <p class="big tnum" id="seat-big">8<span class="muted"> / 12</span></p>
+                <p class="muted" style="margin-bottom:12px" id="seat-free">4 yer boş</p>
+                <div class="seats" role="img" aria-label="12 yerden 8'i ayrılmış, 4'ü boş"></div>
+                <div class="legend" id="seat-lg"><span><i class="sw held"></i>Ayrılan 8</span><span><i class="sw free"></i>Boş 4</span></div>
+                <div class="cats">
+                  <div><div class="cat-h"><span>Erkek</span><span class="tnum" id="ce-t">3 / 3</span></div><div class="bar"><i id="ce-b" style="width:100%"></i></div></div>
+                  <div><div class="cat-h"><span>Kadın</span><span class="tnum" id="cf-t">5 / 9</span></div><div class="bar"><i id="cf-b" style="width:56%"></i></div></div>
+                </div>
+                <p class="hint" style="margin-top:12px">Yer sayısı son okuma anına aittir. Kesin uygunluk rezervasyon sırasında kontrol edilir.</p>
+              </div>
+            </div>
+            <div class="card">
+              <div class="card-c" style="display:flex;align-items:center;gap:12px">
+                <span class="avatar">EK</span>
+                <div style="flex:1;min-width:0"><b style="font-weight:500">Elif K.</b><p class="muted" style="font-size:13px">Eğitmen</p></div>
+                <button type="button" class="btn ghost sm">Değiştir</button>
+              </div>
+            </div>
+          </aside>
+        </div>
+      </section>

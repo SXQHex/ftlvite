@@ -1,0 +1,12 @@
+<aside id="po-sheet" class="sheet" role="dialog" aria-modal="true" aria-labelledby="po-title" hidden>
+  <div class="sheet-h">
+    <div><h2 id="po-title"></h2><p class="muted" id="po-sub"></p></div>
+    <button type="button" class="btn ghost icon sm" id="po-x" aria-label="Kapat"><i data-i="x"></i></button>
+  </div>
+  <form class="sheet-b" id="po-form" novalidate style="display:grid;gap:16px;align-content:start">
+    <div id="po-fields" style="display:grid;gap:14px"></div>
+    <div><p class="sub">Yeni sürümün etkisi</p><ul class="aff" id="po-eff"></ul></div>
+    <div><p class="sub">Sürüm geçmişi</p><ul class="aff" id="po-hist"></ul></div>
+  </form>
+  <div class="sheet-f"><button type="button" class="btn outline" id="po-cancel">Vazgeç</button><button type="button" class="btn" id="po-pub" disabled>Yeni sürümü yayınla</button></div>
+</aside>

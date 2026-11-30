@@ -1,0 +1,19 @@
+<aside id="au-sheet" class="sheet" role="dialog" aria-modal="true" aria-labelledby="au-title" hidden>
+  <div class="sheet-h">
+    <div><h2 id="au-title"></h2><p class="muted" id="au-sub"></p></div>
+    <button type="button" class="btn ghost icon sm" id="au-x" aria-label="Kapat"><i data-i="x"></i></button>
+  </div>
+  <form class="sheet-b" id="au-form" novalidate style="display:grid;gap:16px;align-content:start">
+    <div class="field"><label class="label" for="au-n">Otomasyon adı</label><input class="input" id="au-n" autocomplete="off" placeholder="Örn. Paket bitişi hatırlatması"></div>
+    <div class="field"><label class="label" for="au-s">Segment</label><select class="select" id="au-s"></select></div>
+    <div class="field"><label class="label" for="au-t">Ne zaman</label><select class="select" id="au-t"><option value="enter">Üye segmente girdiğinde</option><option value="weekly">Segmentteyken, haftada en çok bir kez</option></select></div>
+    <div class="field"><label class="label" for="au-a">Ne yapar</label><select class="select" id="au-a"><option value="mail">Üyeye e-posta gönder</option><option value="task">Yönetici için takip görevi oluştur</option><option value="inbox">Gelen kutusuna uyarı düşür</option></select></div>
+    <div class="field" id="au-tpl-w"><label class="label" for="au-tpl">E-posta şablonu<span class="hint">Yalnız hatırlatma ve işlemsel şablonlar</span></label><select class="select" id="au-tpl"></select></div>
+    <div class="field" id="au-own-w"><label class="label" for="au-own">Görev sorumlusu</label><select class="select" id="au-own"><option>Ayşe Y.</option><option>Resepsiyon</option></select></div>
+    <div class="field" id="au-tx-w"><label class="label" for="au-tx" id="au-tx-l">Görev metni</label><input class="input" id="au-tx" autocomplete="off"></div>
+    <div class="opt-row"><div><p class="t"><label for="au-on">Açık</label></p><p class="d">Kapalıyken zamanlanmış çalışmaz, elle çalıştırılabilir.</p></div><input type="checkbox" class="switch" id="au-on" role="switch"></div>
+    <div><p class="sub">Etki</p><ul class="aff" id="au-eff"></ul></div>
+    <p class="mg-warn" id="au-err" hidden><i data-i="ban"></i><span></span></p>
+  </form>
+  <div class="sheet-f"><button type="button" class="btn ghost" id="au-del" style="margin-right:auto">Otomasyonu sil</button><button type="button" class="btn outline" id="au-cancel">Vazgeç</button><button type="button" class="btn" id="au-save" disabled>Kaydet</button></div>
+</aside>

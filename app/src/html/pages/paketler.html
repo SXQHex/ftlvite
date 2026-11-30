@@ -1,0 +1,31 @@
+<section class="view" data-view="paketler" hidden>
+        <div class="page-head">
+          <div>
+            <h1>Paketler</h1>
+            <p>Üyelere sattığın ders paketleri ve süreli haklar. Fiyat değişikliği mevcut hakları etkilemez.</p>
+          </div>
+          <div class="page-actions"><button type="button" class="btn" id="pk-add"><i data-i="plus"></i>Paket ekle</button></div>
+        </div>
+        <div class="kpis" id="pk-kpi"></div>
+        <div class="card">
+          <div class="toolbar">
+            <div class="searchbox"><i data-i="search"></i><input class="input" id="pk-search" placeholder="Paket ara" aria-label="Paket ara"></div>
+            <div class="seg" role="group" aria-label="Durum" id="pk-filter">
+              <button type="button" data-f="all" aria-pressed="true">Tümü</button>
+              <button type="button" data-f="on" aria-pressed="false">Satışta</button>
+              <button type="button" data-f="off" aria-pressed="false">Kapalı</button>
+              <button type="button" data-f="arc" aria-pressed="false">Arşiv</button>
+            </div>
+          </div>
+          <div class="table-wrap" style="padding:0 20px 4px">
+            <table class="list">
+              <thead><tr><th>Paket</th><th>Kapsam</th><th>Geçerlilik</th><th class="r">Fiyat</th><th class="r">Aktif hak</th><th>Satışta</th></tr></thead>
+              <tbody id="pk-body"></tbody>
+            </table>
+          </div>
+          <div class="card-f">
+            <span class="status tnum" id="pk-count"></span>
+            <span class="status">Satış anında tahsilat ya da borç olarak kaydedilir.</span>
+          </div>
+        </div>
+      </section>

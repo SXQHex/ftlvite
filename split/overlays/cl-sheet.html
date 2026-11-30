@@ -1,0 +1,23 @@
+<aside id="cl-sheet" class="sheet" role="dialog" aria-modal="true" aria-labelledby="cl-title" hidden>
+  <div class="sheet-h"><div><h2 id="cl-title"></h2><p class="muted" id="cl-sub"></p></div><button type="button" class="btn ghost icon sm" id="cl-x" aria-label="Kapat"><i data-i="x"></i></button></div>
+  <form class="sheet-b" id="cl-form" novalidate>
+    <div id="cl-new" style="display:grid;gap:16px">
+      <div class="field"><span class="label">Kapsam</span><div class="seg" role="group" aria-label="Kapsam" id="cl-kind"><button type="button" data-k="studio" aria-pressed="true">Stüdyo</button><button type="button" data-k="room" aria-pressed="false">Salon</button><button type="button" data-k="coach" aria-pressed="false">Eğitmen izni</button></div></div>
+      <div class="field" id="cl-who-w" hidden><label class="label" for="cl-who" id="cl-who-l">Salon</label><select class="select" id="cl-who"></select></div>
+      <div class="form-grid two-col">
+        <div class="field"><label class="label" for="cl-from">Başlangıç</label><input class="input tnum" id="cl-from" type="date" min="2026-11-04"></div>
+        <div class="field"><label class="label" for="cl-to">Bitiş<span class="hint">Dahil</span></label><input class="input tnum" id="cl-to" type="date" min="2026-11-04"></div>
+      </div>
+      <div class="field"><label class="label" for="cl-why">Neden<span class="hint">Zorunlu</span></label><select class="select" id="cl-why"><option value="">Neden seç</option><option>Resmi tatil</option><option>Bakım ya da tadilat</option><option>Yıllık izin</option><option>Hastalık</option><option>Diğer</option></select></div>
+      <fieldset class="scope" id="cl-pol"><legend class="label">Etkilenen seanslar</legend>
+        <label class="opt"><input type="radio" name="cl-p" value="cancel" checked><span><b>İptal et</b><small>Rezervasyon hakları iade edilir</small></span></label>
+        <label class="opt"><input type="radio" name="cl-p" value="keep"><span><b>Programda bırak</b><small>Seanslar işaretlenir, tek tek sen taşırsın</small></span></label>
+      </fieldset>
+      <div><p class="sub">Etki</p><ul class="aff" id="cl-eff"></ul></div>
+      <div class="opt-row"><div><p class="t"><label for="cl-notify">Üyelere bildirim gönder</label></p><p class="d tnum" id="cl-nd"></p></div><input type="checkbox" class="switch" id="cl-notify" role="switch" checked></div>
+    </div>
+    <div id="cl-det" hidden style="display:grid;gap:16px"><ul class="aff" id="cl-facts" style="margin-top:0"></ul><div><p class="sub">Etkilenen seanslar</p><ul class="aff" id="cl-aff"></ul></div><p class="note" id="cl-dnote"></p></div>
+    <p class="mg-warn" id="cl-err" hidden><i data-i="ban"></i><span></span></p>
+  </form>
+  <div class="sheet-f" id="cl-foot"><button type="button" class="btn outline" id="cl-cancel">Vazgeç</button><button type="button" class="btn" id="cl-save" disabled>Kapanışı kaydet</button></div>
+</aside>

@@ -1,0 +1,13 @@
+<aside id="rm-sheet" class="sheet" role="dialog" aria-modal="true" aria-labelledby="rm-title" hidden>
+  <div class="sheet-h"><div><h2 id="rm-title"></h2><p class="muted" id="rm-sub"></p></div><button type="button" class="btn ghost icon sm" id="rm-x" aria-label="Kapat"><i data-i="x"></i></button></div>
+  <form class="sheet-b" id="rm-form" novalidate>
+    <div class="field"><label class="label" for="rm-n">Salon adı</label><input class="input" id="rm-n" autocomplete="off"></div>
+    <div class="form-grid two-col">
+      <div class="field"><label class="label" for="rm-cap">Kontenjan</label><input class="input tnum" id="rm-cap" type="number" min="1"></div>
+      <div class="field"><label class="label" for="rm-kind">Kullanım</label><select class="select" id="rm-kind"><option>Grup dersi</option><option>Özel ders</option></select></div>
+    </div>
+    <div class="opt-row" id="rm-on-w"><div><p class="t"><label for="rm-on">Açık</label></p><p class="d">Kapalı salonda yeni seans açılamaz.</p></div><input type="checkbox" class="switch" id="rm-on" role="switch" checked></div>
+    <p class="mg-warn" id="rm-err" hidden><i data-i="ban"></i><span></span></p>
+  </form>
+  <div class="sheet-f"><button type="button" class="btn outline" id="rm-cancel">Vazgeç</button><button type="button" class="btn" id="rm-save" disabled>Kaydet</button></div>
+</aside>

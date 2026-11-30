@@ -1,0 +1,51 @@
+<section class="view" data-view="etkinlik" hidden>
+        <a class="back" href="#etkinlikler"><i data-i="arrowleft"></i>Etkinlikler</a>
+        <div class="page-head">
+          <div><h1 id="ed-t"></h1><div class="badges" id="ed-b"></div></div>
+          <div class="page-actions" id="ed-acts"></div>
+        </div>
+        <div id="ed-note"></div>
+        <div class="card facts" id="ed-facts"></div>
+        <div class="detail">
+          <div class="card">
+            <div class="card-h" style="padding-bottom:12px;border-bottom:1px solid var(--border)">
+              <div class="tabs" role="tablist" aria-label="Etkinlik bölümleri" id="ed-tabs">
+                <button type="button" role="tab" data-et="kat" aria-selected="true">Katılımcılar<span class="pill-n tnum" id="ed-n">0</span></button>
+                <button type="button" role="tab" data-et="yok" aria-selected="false">Yoklama</button>
+              </div>
+            </div>
+            <div data-edp="kat">
+              <div class="toolbar">
+                <span class="status" id="ed-ks"></span>
+                <button type="button" class="btn outline sm" id="ed-radd" style="margin-left:auto"><i data-i="userplus"></i>Katılımcı ekle</button>
+              </div>
+              <div class="table-wrap" style="padding:0 20px 8px">
+                <table><thead><tr><th>Üye</th><th>Hak</th><th>Ödeme</th><th>Yoklama</th><th></th></tr></thead><tbody id="ed-kb"></tbody></table>
+              </div>
+            </div>
+            <div data-edp="yok" hidden>
+              <div style="padding:16px 20px;display:grid;gap:12px;border-bottom:1px solid var(--border)">
+                <div class="form-grid two-col">
+                  <div class="field"><label class="label" for="ed-plan">Planlanan başlangıç</label><input class="input tnum" id="ed-plan" readonly></div>
+                  <div class="field"><label class="label" for="ed-act">Fiilî başlangıç</label><input class="input tnum" id="ed-act" type="time"></div>
+                </div>
+                <div class="field" id="ed-why-w" hidden><label class="label" for="ed-why">Gerekçe<span class="hint">Zorunlu</span></label><textarea class="input" id="ed-why" rows="2" placeholder="Örn. Müzik sistemi geç kuruldu"></textarea></div>
+              </div>
+              <div class="toolbar"><span class="status" id="ed-an"></span><span class="status tnum" id="ed-as" style="margin-left:auto"></span></div>
+              <ul class="att-list" id="ed-al"></ul>
+              <p class="note" id="ed-ae" style="margin:0 20px 12px" hidden></p>
+              <div class="card-f">
+                <span class="status" id="ed-ah"></span>
+                <span style="display:flex;gap:8px">
+                  <button type="button" class="btn outline" id="ed-aedit" hidden><i data-i="pencil"></i>Yoklamayı düzenle</button>
+                  <button type="button" class="btn outline" id="ed-acancel" hidden>Vazgeç</button>
+                  <button type="button" class="btn" id="ed-asave" hidden disabled>Düzeltmeyi kaydet</button>
+                  <button type="button" class="btn" id="ed-astart"><i data-i="play"></i>Yoklamayı başlat</button>
+                  <button type="button" class="btn" id="ed-aclose" disabled>Yoklamayı kapat</button>
+                </span>
+              </div>
+            </div>
+          </div>
+          <aside class="stack" id="ed-aside"></aside>
+        </div>
+      </section>

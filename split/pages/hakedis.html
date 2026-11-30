@@ -1,0 +1,27 @@
+<section class="view" data-view="hakedis" hidden>
+        <div class="page-head">
+          <div>
+            <h1>Hakediş</h1>
+            <p>Eğitmenlerin kapanan seanslardan doğan alacakları ve yaptığın ödemeler. Üye tahsilatı eğitmen ödemesi değildir.</p>
+          </div>
+          <div class="page-actions"><button type="button" class="btn" id="hk-pay"><i data-i="wallet"></i>Ödeme kaydet</button></div>
+        </div>
+        <div class="kpis" id="hk-kpi"></div>
+        <div class="card">
+          <div class="toolbar">
+            <div class="tabs" role="tablist" aria-label="Hakediş bölümleri" id="hk-tabs">
+              <button type="button" role="tab" data-hk="ins" aria-selected="true">Eğitmenler</button>
+              <button type="button" role="tab" data-hk="lines" aria-selected="false">Satırlar</button>
+              <button type="button" role="tab" data-hk="pays" aria-selected="false">Ödemeler</button>
+            </div>
+            <div style="display:flex;gap:8px;margin-left:auto;flex-wrap:wrap">
+              <select class="select" id="hk-who" aria-label="Eğitmen" style="width:10.5rem;height:32px"></select>
+              <div class="seg" role="group" aria-label="Dönem" id="hk-per"><button type="button" data-p="all" aria-pressed="true">Tümü</button><button type="button" data-p="2026-11" aria-pressed="false">Kasım</button><button type="button" data-p="2026-10" aria-pressed="false">Ekim</button></div>
+            </div>
+          </div>
+          <div data-hkpanel="ins" class="table-wrap" style="padding:0 20px 4px"><table class="list"><thead><tr><th>Eğitmen</th><th>Anlaşma</th><th class="r">Seans</th><th class="r">Hakediş</th><th class="r">Ödenen</th><th class="r">Kalan</th><th></th></tr></thead><tbody id="hk-ins"></tbody></table></div>
+          <div data-hkpanel="lines" class="table-wrap" style="padding:0 20px 4px" hidden><table class="list static"><thead><tr><th>Tarih</th><th>Seans</th><th>Eğitmen</th><th>Hesap</th><th class="r">Tutar</th><th class="r">Ödenen</th><th class="r">Kalan</th><th>Durum</th></tr></thead><tbody id="hk-lines"></tbody></table><div style="padding:12px 0;text-align:center"><button type="button" class="btn ghost sm" id="hk-more" hidden>Daha fazla göster</button></div></div>
+          <div data-hkpanel="pays" class="table-wrap" style="padding:0 20px 4px" hidden><table class="list"><thead><tr><th>Tarih</th><th>Eğitmen</th><th>İşlem</th><th class="r">Tutar</th><th>Not</th><th></th></tr></thead><tbody id="hk-pays"></tbody></table></div>
+          <div class="card-f"><span class="status tnum" id="hk-s"></span><span class="status">Ödemeler en eski hakedişten başlayarak dağıtılır. Sonradan ödeme geçmiş seans için yeni hakediş üretmez.</span></div>
+        </div>
+      </section>

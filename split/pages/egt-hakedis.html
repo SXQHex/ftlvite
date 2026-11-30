@@ -1,0 +1,11 @@
+<section class="view" data-view="egt-hakedis" hidden>
+        <div class="page-head"><div><h1>Hakedişim</h1><p>Yoklaması kapanan seanslar için oluşan kayıtların. Salt okunur, değişiklikleri yönetici yapar.</p></div>
+          <div class="page-actions"><select class="select" id="eh-per" aria-label="Dönem" style="width:9rem;height:32px"><option value="all">Tüm dönem</option><option value="2026-11">Kasım 2026</option><option value="2026-10">Ekim 2026</option></select></div></div>
+        <div class="kpis" id="eh-kpi" style="grid-template-columns:repeat(3,minmax(0,1fr))"></div>
+        <div class="card" style="margin-bottom:16px"><div class="card-c" id="eh-agr"></div></div>
+        <div class="card">
+          <div class="card-h" style="padding-bottom:12px;border-bottom:1px solid var(--border)"><div class="tabs" role="tablist" aria-label="Hakediş bölümleri"><button type="button" role="tab" data-eh="lines" aria-selected="true">Seans satırları</button><button type="button" role="tab" data-eh="pays" aria-selected="false">Ödemeler</button></div></div>
+          <div class="table-wrap" style="padding:0 20px 8px" id="eh-lines"></div>
+          <div class="table-wrap" style="padding:0 20px 8px" id="eh-pays" hidden></div>
+        </div>
+      </section>

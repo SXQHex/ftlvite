@@ -1,0 +1,27 @@
+<aside id="sc-sheet" class="sheet" role="dialog" aria-modal="true" aria-labelledby="sc-title" hidden>
+  <div class="sheet-h">
+    <div><h2 id="sc-title">Seansı iptal et</h2><p class="muted tnum">Arjantin tango teknik · Çar 4 Kas 14:30 · Salon A</p></div>
+    <button type="button" class="btn ghost icon sm" id="sc-x" aria-label="Kapat"><i data-i="x"></i></button>
+  </div>
+  <form class="sheet-b" id="sc-form" novalidate>
+    <p class="mg-warn" id="sc-block" hidden><i data-i="ban"></i><span>Yoklaması kapanan seans iptal edilemez. Önce yoklamayı düzenle.</span></p>
+    <div class="field"><label class="label" for="sc-why">Neden<span class="hint">Zorunlu, üyelere iletilir</span></label><select class="select" id="sc-why"><option value="">Neden seç</option><option>Eğitmen rahatsız</option><option>Salon kullanılamıyor</option><option>Katılım yetersiz</option><option>Diğer</option></select></div>
+    <div class="field"><label class="label" for="sc-note">Not<span class="hint">İsteğe bağlı</span></label><textarea class="input" id="sc-note" rows="2" placeholder="Üyelere gidecek kısa not"></textarea></div>
+    <div class="opt-row"><div><p class="t"><label for="sc-tel">Telafi seansı planla</label></p><p class="d">Aynı ders, aynı eğitmen, yeni bir günde.</p></div><input type="checkbox" class="switch" id="sc-tel" role="switch" checked></div>
+    <div id="sc-tel-w" style="display:grid;gap:12px">
+      <div class="form-grid two-col">
+        <div class="field"><label class="label" for="sc-date">Gün</label><input class="input tnum" id="sc-date" type="date" min="2026-11-04" value="2026-11-06"></div>
+        <div class="field"><label class="label" for="sc-time">Başlangıç<span class="hint">60 dk</span></label><input class="input tnum" id="sc-time" type="time" step="900" value="14:30"></div>
+        <div class="field wide" style="grid-column:1/-1"><label class="label" for="sc-room">Salon</label><select class="select" id="sc-room"><option>Salon A</option><option>Salon B</option></select></div>
+      </div>
+      <fieldset class="scope" id="sc-move">
+        <label class="opt"><input type="radio" name="sc-mv" value="move" checked><span><b>Rezervasyonlar telafiye taşınsın</b><small>Hak ayrılmış kalır, üye isterse iptal eder</small></span></label>
+        <label class="opt"><input type="radio" name="sc-mv" value="free"><span><b>Rezervasyonlar iptal edilsin</b><small>Haklar iade edilir, üyeler telafiye kendisi kayıt olur</small></span></label>
+      </fieldset>
+    </div>
+    <div class="opt-row"><div><p class="t"><label for="sc-notify">Üyelere bildirim gönder</label></p><p class="d tnum">8 üyeye e-posta gider</p></div><input type="checkbox" class="switch" id="sc-notify" role="switch" checked></div>
+    <div><p class="sub">İptal edince</p><ul class="aff" id="sc-eff"></ul></div>
+    <p class="mg-warn" id="sc-err" hidden><i data-i="ban"></i><span></span></p>
+  </form>
+  <div class="sheet-f"><button type="button" class="btn outline" id="sc-cancel">Vazgeç</button><button type="button" class="btn danger" id="sc-ok" disabled>Seansı iptal et</button></div>
+</aside>

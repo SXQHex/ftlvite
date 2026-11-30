@@ -1,0 +1,39 @@
+<section class="view" data-view="otomasyon" hidden>
+        <div class="page-head">
+          <div>
+            <h1>Otomasyon</h1>
+            <p>Segmentlere göre üyeye hatırlatma, yönetici görevi ve uyarı. Serbest kod, kampanya postası, otomatik satış ve tahsilat yoktur.</p>
+          </div>
+          <div class="page-actions"><button type="button" class="btn" id="ot-add"><i data-i="plus"></i><span>Otomasyon ekle</span></button></div>
+        </div>
+        <div id="ot-banner"></div>
+        <div class="tabs" id="ot-tabs" role="tablist" aria-label="Otomasyon bölümleri" style="max-width:100%;overflow-x:auto;margin-bottom:16px">
+          <button type="button" role="tab" data-ot="auto" aria-selected="true">Otomasyonlar<span class="pill-n" id="ot-n-auto"></span></button>
+          <button type="button" role="tab" data-ot="seg" aria-selected="false">Segmentler<span class="pill-n" id="ot-n-seg"></span></button>
+          <button type="button" role="tab" data-ot="jobs" aria-selected="false">Son işler<span class="pill-n" id="ot-n-jobs" hidden></span></button>
+        </div>
+        <div data-op="auto">
+          <div class="card">
+            <div class="table-wrap" style="padding:0 20px 4px">
+              <table class="list"><thead><tr><th>Otomasyon</th><th>Ne zaman</th><th>Ne yapar</th><th>Son iş</th><th class="r">Eylem</th><th>Açık</th></tr></thead><tbody id="ot-auto"></tbody></table>
+            </div>
+            <div class="card-f"><span class="status" id="ot-auto-c"></span><span class="status">Elle çalıştırma, anahtar kapalı olsa da önizleme ve onayla yapılır.</span></div>
+          </div>
+        </div>
+        <div data-op="seg" hidden>
+          <div class="card">
+            <div class="table-wrap" style="padding:0 20px 4px">
+              <table class="list"><thead><tr><th>Segment</th><th>Koşullar</th><th class="r">Üye</th><th>Kullanan otomasyon</th><th class="r">Eylem</th></tr></thead><tbody id="ot-seg"></tbody></table>
+            </div>
+            <div class="card-f"><span class="status">Koşulların hepsi birlikte sağlanır. Yalnız aktif üyeler segmentte yer alır.</span></div>
+          </div>
+        </div>
+        <div data-op="jobs" hidden>
+          <div class="card">
+            <div class="table-wrap" style="padding:0 20px 4px">
+              <table class="list"><thead><tr><th>Zaman</th><th>Otomasyon</th><th>Başlatan</th><th>İş durumu</th><th class="r">Hedef</th><th class="r">E-posta kabulü</th><th class="r">Teslim</th><th class="r">Eylem</th></tr></thead><tbody id="ot-jobs"></tbody></table>
+            </div>
+            <div class="card-f"><span class="status">İş durumu, e-posta kabulü ve teslim ayrı izlenir. Yeniden deneme yalnız denenebilir olarak işaretli işler için vardır.</span></div>
+          </div>
+        </div>
+      </section>

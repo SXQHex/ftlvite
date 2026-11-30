@@ -1,0 +1,14 @@
+const {chromium}=require('playwright');const fs=require('fs');
+(async()=>{const s=fs.readFileSync('ftksaas-tasarim.html','utf8');
+fs.writeFileSync('test2.html','<!doctype html><html lang="tr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"></head><body>'+s.replace('var SHARED = {};','var SHARED = {}; window.__SH = SHARED;')+'</body></html>');
+const b=await chromium.launch();const errs=[];
+const p=await (await b.newContext({viewport:{width:1280,height:900}})).newPage();p.on('pageerror',e=>errs.push('PE '+e.message));await p.route(/fonts\./,r=>r.abort());await p.goto('file://'+process.cwd()+'/test2.html');
+const debt=()=>p.evaluate(()=>window.__SH.stu().filter(s=>s.n==='Onur Çelik').map(s=>s.debt)[0]);
+console.log('debt before',await debt());
+await p.evaluate(()=>location.hash='#finans');await p.waitForTimeout(150);
+const row=p.locator('#fn-body tr:has-text("Onur Çelik"):has-text("Tahsilat"):has-text("Tango")');console.log('rows',await row.count());
+await row.first().locator('[data-void]').click();await p.fill('#fn-why','Hatalı kayıt');await p.click('#fn-dlg-ok');await p.waitForTimeout(100);
+console.log('debt after',await debt());
+await p.evaluate(()=>window.__SH.ev.open(2));await p.waitForTimeout(150);
+console.log('onur row',(await p.locator('#ed-kb tr:has-text("Onur Çelik")').innerText()).replace(/\s+/g,' '));
+console.log('ERR',errs);await b.close()})();

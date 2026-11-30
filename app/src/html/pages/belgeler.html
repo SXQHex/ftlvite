@@ -1,0 +1,50 @@
+<section class="view" data-view="belgeler" hidden>
+        <div class="page-head">
+          <div>
+            <h1>Belgeler</h1>
+            <p>Üyelerin kabul etmesi gereken metinler. Yeni sürüm yayınlamadan önce etkisini görürsün.</p>
+          </div>
+          <div class="page-actions"><button type="button" class="btn" id="bd-add"><i data-i="upload"></i>Belge yükle</button></div>
+        </div>
+        <div class="kpis" id="bd-kpi"></div>
+        <div class="card">
+          <div class="toolbar">
+            <div class="tabs" role="tablist" aria-label="Belge bölümleri">
+              <button type="button" role="tab" data-bt="docs" aria-selected="true">Belgeler</button>
+              <button type="button" role="tab" data-bt="acc" aria-selected="false">Kabul durumu<span class="pill-n tnum" id="bd-pill"></span></button>
+              <button type="button" role="tab" data-bt="cat" aria-selected="false">İçerik kataloğu</button>
+            </div>
+            <div class="seg" role="group" aria-label="Kabul süzgeci" id="bd-filter" hidden style="margin-left:auto">
+              <button type="button" data-f="pend" aria-pressed="true">Bekleyen</button>
+              <button type="button" data-f="all" aria-pressed="false">Tümü</button>
+            </div>
+          </div>
+          <div data-bpanel="docs">
+            <div class="table-wrap" style="padding:0 20px 4px">
+              <table class="list">
+                <thead><tr><th>Belge</th><th>Gerekli olduğu işlem</th><th>Sürüm</th><th>Yayın</th><th>Kabul</th><th>Durum</th></tr></thead>
+                <tbody id="bd-body"></tbody>
+              </table>
+            </div>
+            <div class="card-f"><span class="status tnum" id="bd-count"></span><span class="status">Satıra tıklayarak sürüm geçmişini aç ya da yeni sürüm yükle.</span></div>
+          </div>
+          <div data-bpanel="cat" hidden>
+            <div class="table-wrap" style="padding:0 20px 4px">
+              <table class="list">
+                <thead><tr><th>İçerik</th><th>Kod</th><th>Kanal</th><th>Revizyon</th><th>Durum</th></tr></thead>
+                <tbody id="bd-cat"></tbody>
+              </table>
+            </div>
+            <div class="card-f"><span class="status tnum" id="bd-cat-count"></span><span class="status">Yayınlanan metin sürümlenir. Eski revizyon korunur, kabuller hangi revizyona verildiğini taşır.</span></div>
+          </div>
+          <div data-bpanel="acc" hidden>
+            <div class="table-wrap" style="padding:0 20px 4px">
+              <table class="list static">
+                <thead><tr><th>Üye</th><th>Belge</th><th>Gereken sürüm</th><th>Durum</th></tr></thead>
+                <tbody id="bd-acc"></tbody>
+              </table>
+            </div>
+            <div class="card-f"><span class="status tnum" id="bd-acc-count"></span><span class="status">Kabulü yalnızca üyenin kendisi verir, yönetici adına onaylanamaz.</span></div>
+          </div>
+        </div>
+      </section>

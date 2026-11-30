@@ -1,0 +1,36 @@
+<aside id="bd-sheet" class="sheet" role="dialog" aria-modal="true" aria-labelledby="bd-title" hidden>
+  <div class="sheet-h">
+    <div><h2 id="bd-title">Belge yükle</h2><p class="muted" id="bd-sub"></p></div>
+    <button type="button" class="btn ghost icon sm" id="bd-x" aria-label="Kapat"><i data-i="x"></i></button>
+  </div>
+  <form class="sheet-b" id="bd-form" novalidate>
+    <div id="bd-hist-wrap" hidden>
+      <p class="sub">Sürüm geçmişi</p>
+      <ul class="aff" id="bd-hist"></ul>
+    </div>
+    <div class="field"><label class="label" for="bd-ad">Belge adı<span class="hint" id="bd-ad-h"></span></label><input class="input" id="bd-ad" placeholder="Örn. Kayıt ve katılım şartları" autocomplete="off"></div>
+    <div class="field"><span class="label">Biçim</span><div class="seg" role="group" aria-label="Belge biçimi" id="bd-kind"><button type="button" data-v="file" aria-pressed="true">Dosya</button><button type="button" data-v="txt" aria-pressed="false">Dijital metin</button></div></div>
+    <div class="field" id="bd-txt-w" hidden><label class="label" for="bd-txt">Metin<span class="hint">Üye uygulamada okuyup kabul eder. En az 20 karakter.</span></label><textarea class="input" id="bd-txt" rows="7" style="height:auto;padding:8px 12px"></textarea></div>
+    <div class="field" id="bd-file-w"><label class="label" for="bd-dosya">Dosya<span class="hint">PDF ya da düz metin, en çok 2 MiB</span></label><input class="input" id="bd-dosya" type="file" accept=".pdf,.txt,application/pdf,text/plain"><span class="hint" id="bd-file-info"></span></div>
+    <fieldset class="scope" id="bd-need">
+      <legend class="label">Üye hangi işlemden önce kabul etmeli</legend>
+      <label class="opt"><input type="checkbox" value="Satış"><span><b>Satış</b><small>Paket ya da hak tahsis edilirken</small></span></label>
+      <label class="opt"><input type="checkbox" value="Rezervasyon"><span><b>Rezervasyon</b><small>Seansa kayıt olurken</small></span></label>
+      <label class="opt"><input type="checkbox" value="Yoklama"><span><b>Yoklama</b><small>Seansa katılım işaretlenirken</small></span></label>
+      <label class="opt"><input type="checkbox" value="Etkinlik kaydı"><span><b>Etkinlik kaydı</b><small>Etkinliğe katılımcı eklenirken ya da kayıt olurken</small></span></label>
+    </fieldset>
+    <fieldset class="scope" id="bd-renew" hidden>
+      <legend class="label">Yeni sürümde kabul</legend>
+      <label class="opt"><input type="radio" name="bd-r" value="yes" checked><span><b>Tüm üyelerden yeniden kabul iste</b><small>Eski sürümü kabul etmiş olmak yetmez</small></span></label>
+      <label class="opt"><input type="radio" name="bd-r" value="no"><span><b>Mevcut kabuller geçerli kalsın</b><small>Yalnızca henüz kabul etmeyenler kabul eder</small></span></label>
+    </fieldset>
+    <p class="note" id="bd-err" style="color:var(--destructive)" hidden><i data-i="ban"></i><span></span></p>
+    <div id="bd-prev" hidden>
+      <p class="sub">Yayın etkisi</p>
+      <ul class="aff" id="bd-prev-l"></ul>
+      <label class="opt" style="margin-top:12px"><input type="checkbox" id="bd-ok"><span><b>Etkiyi okudum</b><small>Yayınlayınca bu etki uygulanır.</small></span></label>
+    </div>
+    <p class="note" id="bd-stale" hidden>Bilgiler değişti. Etkiyi yeniden göster.</p>
+  </form>
+  <div class="sheet-f"><button type="button" class="btn outline" id="bd-cancel">Vazgeç</button><button type="button" class="btn outline" id="bd-show" disabled>Etkiyi göster</button><button type="button" class="btn" id="bd-pub" hidden disabled>Yayınla</button></div>
+</aside>

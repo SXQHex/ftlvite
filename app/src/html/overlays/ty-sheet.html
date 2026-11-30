@@ -1,0 +1,14 @@
+<aside id="ty-sheet" class="sheet" role="dialog" aria-modal="true" aria-labelledby="ty-title" hidden>
+  <div class="sheet-h"><div><h2 id="ty-title"></h2><p class="muted" id="ty-sub"></p></div><button type="button" class="btn ghost icon sm" id="ty-x" aria-label="Kapat"><i data-i="x"></i></button></div>
+  <form class="sheet-b" id="ty-form" novalidate>
+    <div class="field"><label class="label" for="ty-n">Ders adı</label><input class="input" id="ty-n" autocomplete="off"></div>
+    <div class="form-grid two-col">
+      <div class="field"><label class="label" for="ty-len">Süre</label><select class="select" id="ty-len"><option value="45">45 dk</option><option value="60">60 dk</option><option value="75">75 dk</option><option value="90">90 dk</option><option value="120">120 dk</option></select></div>
+      <div class="field"><label class="label" for="ty-cap">Kontenjan</label><input class="input tnum" id="ty-cap" type="number" min="1"></div>
+      <div class="field" style="grid-column:1/-1"><label class="label" for="ty-room">Varsayılan salon</label><select class="select" id="ty-room"></select><span class="hint" id="ty-room-h"></span></div>
+    </div>
+    <div class="opt-row" id="ty-on-w"><div><p class="t"><label for="ty-on">Yeni seansa açık</label></p><p class="d">Kapalı tür programda yeni seansa seçilemez.</p></div><input type="checkbox" class="switch" id="ty-on" role="switch" checked></div>
+    <p class="mg-warn" id="ty-err" hidden><i data-i="ban"></i><span></span></p>
+  </form>
+  <div class="sheet-f"><button type="button" class="btn outline" id="ty-cancel">Vazgeç</button><button type="button" class="btn" id="ty-save" disabled>Kaydet</button></div>
+</aside>

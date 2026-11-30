@@ -1,0 +1,17 @@
+<section class="view" data-view="m-hesap" hidden>
+      <div class="mhd" style="display:flex;justify-content:space-between;align-items:flex-start;gap:12px"><div><h1>Hesabım</h1><p>Kişi bilgilerin, belgelerin ve bildirim tercihlerin.</p></div><button type="button" class="btn outline" id="mk-out">Çıkış yap</button></div>
+      <div class="stack">
+        <div class="card"><div class="card-h"><h2>Kişi bilgileri</h2><p>Bu bilgileri yalnızca sen düzenlersin, stüdyo görür ama değiştiremez.</p></div>
+          <form class="card-c" id="mk-form" novalidate><div class="form-grid" style="grid-template-columns:repeat(2,minmax(0,1fr))">
+            <div class="field"><label class="label" for="mk-ad">Ad soyad<span class="hint">Yalnızca sen düzenlersin</span></label><input class="input" id="mk-ad" autocomplete="off"><p class="hint" id="mk-ad-h" style="margin:4px 0 0"></p></div>
+            <div class="field"><label class="label" for="mk-tel">Telefon</label><input class="input" id="mk-tel" inputmode="tel" autocomplete="tel"><span class="hint" id="mk-tel-h"></span></div>
+            <div class="field wide"><label class="label" for="mk-mail">E-posta<span id="mk-mail-b"></span></label><input class="input" id="mk-mail" type="email" autocomplete="email"><span class="hint" id="mk-mail-h"></span></div>
+          </div></form>
+          <div class="card-f"><span class="status" id="mk-st">Değişiklik yok.</span><span style="display:flex;gap:8px"><button type="button" class="btn outline" id="mk-undo" disabled>Vazgeç</button><button type="button" class="btn" id="mk-save" disabled>Kaydet</button></span></div>
+        </div>
+        <div class="card"><div class="card-h"><h2>Belgeler</h2><p>Rezervasyon ve satın alma için kabul etmen gereken belgeler.</p></div><div class="card-c" id="mk-docs"></div></div>
+        <div class="card"><div class="card-h"><h2>Hesabı sil</h2><p>Silmeden önce etkilerini görürsün. Onay ve parola istenir.</p></div><div class="card-f"><span class="status">Kişisel bilgilerin silinir, mali kayıtlar stüdyoda kalır.</span><button type="button" class="btn danger sm" id="mk-del">Hesabı sil</button></div></div>
+        <div class="card"><div class="card-h"><h2>Takvimime ekle</h2><p>Rezervasyonların Google, Apple veya Outlook takviminde görünsün.</p></div><div class="card-c" id="mk-ics"></div></div>
+        <div class="card"><div class="card-h"><h2>Bildirim tercihlerim</h2><p>Değişiklikler anında kaydedilir.</p></div><div class="card-c rows" id="mk-notif"></div></div>
+      </div>
+    </section>

@@ -1,0 +1,69 @@
+<aside id="oc-sheet" class="sheet" role="dialog" aria-modal="true" aria-labelledby="oc-title" hidden>
+  <div class="sheet-h">
+    <div><h2 id="oc-title"></h2><p class="muted tnum" id="oc-sub"></p></div>
+    <button type="button" class="btn ghost icon sm" id="oc-x" aria-label="Kapat"><i data-i="x"></i></button>
+  </div>
+  <div class="sheet-b">
+    <div id="oc-p-view" style="display:grid;gap:16px">
+      <div id="oc-badges" class="badges" style="margin-top:0"></div>
+      <ul class="aff" id="oc-facts" style="margin-top:0"></ul>
+      <div id="oc-roster" hidden><div class="ro-l"><p class="sub">Sabit grup</p><button type="button" class="btn outline sm" id="oc-ro-add"><i data-i="userplus"></i>Üye ekle</button></div><ul class="aff" id="oc-ro-ul"></ul></div>
+      <p class="note" id="oc-vnote"></p>
+    </div>
+    <form id="oc-p-coach" hidden style="display:grid;gap:16px" novalidate>
+      <div class="field"><label class="label" for="oc-co">Yeni eğitmen</label><select class="select" id="oc-co"></select><span class="hint" id="oc-co-h"></span></div>
+      <div class="field"><label class="label" for="oc-cw">Neden<span class="hint">Zorunlu</span></label><select class="select" id="oc-cw"><option value="">Neden seç</option><option>Eğitmen rahatsız</option><option>Eğitmen izinli</option><option>Uygunluk değişti</option><option>Eğitmen devri</option><option>Diğer</option></select></div>
+      <div id="oc-cs-w"><fieldset class="scope" id="oc-cs">
+        <legend class="label">Değişiklik kapsamı</legend>
+        <label class="opt"><input type="radio" name="oc-cs" value="one" checked><span><b>Yalnız bu seans</b><small>Seri aynı eğitmenle sürer</small></span></label>
+        <label class="opt"><input type="radio" name="oc-cs" value="fol"><span><b>Bu ve sonraki seanslar</b><small>Seri bu seanstan itibaren yeni eğitmenle devam eder</small></span></label>
+      </fieldset></div>
+      <div><p class="sub">Etki</p><ul class="aff" id="oc-coeff"></ul></div>
+      <p class="mg-warn" id="oc-coerr" hidden><i data-i="ban"></i><span></span></p>
+      <div class="opt-row"><div><p class="t"><label for="oc-conotify">Üyelere bildirim gönder</label></p><p class="d">Yeni eğitmen e-postayla iletilir.</p></div><input type="checkbox" class="switch" id="oc-conotify" role="switch" checked></div>
+    </form>
+    <form id="oc-p-ro" hidden style="display:grid;gap:16px" novalidate>
+      <fieldset class="scope" id="oc-ro-list"></fieldset>
+      <div class="field" id="oc-ro-why-w" hidden><label class="label" for="oc-ro-why">Neden<span class="hint">Zorunlu</span></label><select class="select" id="oc-ro-why"><option value="">Neden seç</option><option>Üye gruptan ayrıldı</option><option>Saat uygun değil</option><option>Hak bitti</option><option>Diğer</option></select></div>
+      <div><p class="sub">Etki</p><ul class="aff" id="oc-ro-eff"></ul></div>
+      <p class="mg-warn" id="oc-ro-err" hidden><i data-i="ban"></i><span></span></p>
+      <div class="opt-row"><div><p class="t"><label for="oc-ro-notify">Üyeye bildirim gönder</label></p><p class="d">Değişiklik e-postayla iletilir.</p></div><input type="checkbox" class="switch" id="oc-ro-notify" role="switch" checked></div>
+    </form>
+    <form id="oc-p-edit" hidden style="display:grid;gap:16px" novalidate>
+      <div class="form-grid two-col">
+        <div class="field"><label class="label" for="oc-d">Gün</label><select class="select" id="oc-d"></select></div>
+        <div class="field"><label class="label" for="oc-s">Başlangıç</label><input class="input tnum" id="oc-s" type="time" step="900"></div>
+        <div class="field"><label class="label" for="oc-l">Süre</label><select class="select" id="oc-l"></select></div>
+        <div class="field"><label class="label" for="oc-c">Kontenjan</label><input class="input tnum" id="oc-c" type="number" min="1"></div>
+        <div class="field" style="grid-column:1/-1"><label class="label" for="oc-r">Salon</label><select class="select" id="oc-r"></select></div>
+      </div>
+      <div id="oc-scope-w"><fieldset class="scope" id="oc-scope">
+        <legend class="label">Değişiklik kapsamı</legend>
+        <label class="opt"><input type="radio" name="oc-sc" value="one" checked><span><b>Yalnız bu seans</b><small>Seri aynı kalır</small></span></label>
+        <label class="opt"><input type="radio" name="oc-sc" value="fol"><span><b>Bu ve sonraki seanslar</b><small id="oc-sc-h"></small></span></label>
+      </fieldset></div>
+      <div><p class="sub">Etki</p><ul class="aff" id="oc-eff"></ul></div>
+      <p class="mg-warn" id="oc-err" hidden><i data-i="ban"></i><span></span></p>
+      <div class="opt-row"><div><p class="t"><label for="oc-notify">Üyelere bildirim gönder</label></p><p class="d">Yeni zaman e-postayla iletilir.</p></div><input type="checkbox" class="switch" id="oc-notify" role="switch" checked></div>
+    </form>
+    <form id="oc-p-cancel" hidden style="display:grid;gap:16px" novalidate>
+      <div class="field"><label class="label" for="oc-why">Neden<span class="hint">Zorunlu, üyelere iletilir</span></label><select class="select" id="oc-why"><option value="">Neden seç</option><option>Eğitmen rahatsız</option><option>Salon kullanılamıyor</option><option>Katılım yetersiz</option><option>Diğer</option></select></div>
+      <div class="field"><label class="label" for="oc-cnote">Not<span class="hint">İsteğe bağlı</span></label><textarea class="input" id="oc-cnote" rows="2" placeholder="Üyelere gidecek kısa not"></textarea></div>
+      <div id="oc-cscope-w"><fieldset class="scope" id="oc-cscope">
+        <legend class="label">İptal kapsamı</legend>
+        <label class="opt"><input type="radio" name="oc-csc" value="one" checked><span><b>Yalnız bu seans</b><small>Seri devam eder</small></span></label>
+        <label class="opt"><input type="radio" name="oc-csc" value="fol"><span><b>Bu ve sonraki seanslar</b><small>Seri bu seanstan itibaren biter</small></span></label>
+      </fieldset></div>
+      <div class="opt-row" id="oc-tel-sw"><div><p class="t"><label for="oc-tel">Telafi seansı planla</label></p><p class="d">Aynı ders, yeni bir günde.</p></div><input type="checkbox" class="switch" id="oc-tel" role="switch"></div>
+      <div id="oc-tel-w" hidden class="form-grid two-col">
+        <div class="field"><label class="label" for="oc-td">Gün</label><input class="input tnum" id="oc-td" type="date" min="2026-11-04"></div>
+        <div class="field"><label class="label" for="oc-tt">Başlangıç</label><input class="input tnum" id="oc-tt" type="time" step="900"></div>
+        <div class="field" style="grid-column:1/-1"><label class="label" for="oc-tr">Salon</label><select class="select" id="oc-tr"></select></div>
+      </div>
+      <div class="opt-row"><div><p class="t"><label for="oc-cnotify">Üyelere bildirim gönder</label></p><p class="d">Neden ve telafi bilgisi iletilir.</p></div><input type="checkbox" class="switch" id="oc-cnotify" role="switch" checked></div>
+      <div><p class="sub">İptal edince</p><ul class="aff" id="oc-ceff"></ul></div>
+      <p class="mg-warn" id="oc-cerr" hidden><i data-i="ban"></i><span></span></p>
+    </form>
+  </div>
+  <div class="sheet-f" id="oc-foot"></div>
+</aside>

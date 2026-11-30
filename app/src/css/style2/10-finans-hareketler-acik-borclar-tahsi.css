@@ -1,0 +1,6 @@
+/* ---------- Finans: hareketler, açık borçlar, tahsilat ---------- */
+table.list tr.void td { opacity: 0.5; }
+table.list tr.void .amt { text-decoration: line-through; }
+.pill-n { margin-left: 2px; }
+.kpi b.pos-n { color: var(--success); }
+

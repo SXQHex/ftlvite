@@ -1,0 +1,68 @@
+<section class="view" data-view="raporlar" hidden>
+        <div class="page-head">
+          <div>
+            <h1>Raporlar</h1>
+            <p id="rp-sub">Satış, doluluk ve yoklama özeti.</p>
+          </div>
+          <div class="page-actions">
+            <div class="seg" role="group" aria-label="Dönem" id="rp-range">
+              <button type="button" data-r="30" aria-pressed="true">Son 30 gün</button>
+              <button type="button" data-r="90" aria-pressed="false">Son 90 gün</button>
+              <button type="button" data-r="x" aria-pressed="false">Özel aralık</button>
+            </div>
+            <button type="button" class="btn outline" id="rp-exp"><i data-i="upload"></i>Dışa aktar</button>
+          </div>
+        </div>
+        <div class="card" id="rp-custom" hidden style="margin-bottom:16px"><div class="card-c" style="display:flex;gap:12px;align-items:flex-end;flex-wrap:wrap">
+          <div class="field"><label class="label" for="rp-d1">Başlangıç</label><input class="input" type="date" id="rp-d1" value="2026-10-01" max="2026-11-04"></div>
+          <div class="field"><label class="label" for="rp-d2">Bitiş</label><input class="input" type="date" id="rp-d2" value="2026-11-04" max="2026-11-04"></div>
+          <span class="status" id="rp-dh" role="status">35 gün</span></div></div>
+        <p class="note" id="rp-basic" hidden style="margin:0 0 12px"><i data-i="lock"></i><span>Başlangıç planında temel raporlar var: satış, doluluk, tahsilat ve borç. Eğitmen hakedişi raporu Stüdyo planında açılır.</span></p>
+        <div class="tabs" role="tablist" aria-label="Rapor bölümleri" id="rp-tabs" style="margin-bottom:16px">
+          <button type="button" role="tab" data-rt="ozet" aria-selected="true">Özet</button>
+          <button type="button" role="tab" data-rt="tahsilat" aria-selected="false">Tahsilat ve borç</button>
+          <button type="button" role="tab" data-rt="egitmen" aria-selected="false">Eğitmen ve adaylar</button>
+          <button type="button" role="tab" data-rt="islem" aria-selected="false">Dosyalar <span class="pill-n tnum" id="rp-jn" hidden></span></button>
+        </div>
+        <div id="rp-p-ozet">
+        <div class="kpis" id="rp-kpi"></div>
+        <div class="rp">
+          <div class="card">
+            <div class="card-h"><h2>Haftalık ciro</h2><p>Paket satışlarının brüt tutarı, haftalara göre.</p></div>
+            <div class="card-c"><div id="rp-chart"></div></div>
+          </div>
+          <div class="card">
+            <div class="card-h"><h2>Paketlere göre satış</h2><p class="tnum" id="rp-pk-sub"></p></div>
+            <div class="card-c"><div class="rp-bars" id="rp-pk"></div></div>
+          </div>
+        </div>
+        <div class="card">
+          <div class="card-h"><h2>Derslere göre doluluk</h2><p>Seansların ortalama doluluğu ve yoklamada gelenlerin oranı.</p></div>
+          <div class="card-c table-wrap">
+            <table class="list static">
+              <thead><tr><th>Ders</th><th class="r">Seans</th><th>Ortalama doluluk</th><th class="r">Gelen oranı</th></tr></thead>
+              <tbody id="rp-body"></tbody>
+            </table>
+          </div>
+        </div>
+        </div>
+        <div id="rp-p-tahsilat" hidden>
+          <div class="kpis" id="rt-kpi"></div>
+          <div class="card">
+            <div class="card-h" style="display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap"><div><h2>Kırılım</h2><p id="rt-sub"></p></div>
+              <div class="seg sm" role="group" aria-label="Kırılım" id="rt-by"><button type="button" data-b="uye" aria-pressed="true">Üye</button><button type="button" data-b="egt" aria-pressed="false">Eğitmen</button><button type="button" data-b="pk" aria-pressed="false">Paket</button></div></div>
+            <div class="card-c table-wrap"><table class="list static"><thead id="rt-h"></thead><tbody id="rt-body"></tbody></table></div>
+          </div>
+        </div>
+        <div id="rp-p-egitmen" hidden>
+          <div class="kpis" id="re-kpi"></div>
+          <div class="card" style="margin-bottom:16px"><div class="card-h"><h2>Eğitmen hakedişi</h2><p>Yoklaması kapanan seanslardan oluşan satırlar. Ödemeler Hakediş sayfasında kaydedilir.</p></div>
+            <div class="card-c table-wrap"><table class="list static"><thead><tr><th>Eğitmen</th><th class="r">Kapanan seans</th><th class="r">Hakediş</th><th class="r">Ödenen</th><th class="r">Kalan</th></tr></thead><tbody id="re-body"></tbody></table></div></div>
+          <div class="card"><div class="card-h"><h2>Aday hunisi</h2><p>Adaylar'dan üyeliğe dönüşüm ve kaynaklar.</p></div>
+            <div class="card-c" id="re-crm"></div></div>
+        </div>
+        <div id="rp-p-islem" hidden>
+          <div class="card" style="margin-bottom:16px"><div class="card-h"><h2>Dışa aktarmalar</h2><p>Dosyalar hazırlanınca 24 saat indirilebilir, sonra silinir.</p></div><div class="card-c" id="ri-exp"></div></div>
+          <div class="card"><div class="card-h" style="display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap"><div><h2>İçe aktarmalar</h2><p>Üyeler sayfasındaki "İçe aktar" ile başlatılır.</p></div><a class="btn outline sm" href="#uyeler">Üyeler'e git</a></div><div class="card-c" id="ri-imp"></div></div>
+        </div>
+      </section>

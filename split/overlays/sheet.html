@@ -1,0 +1,34 @@
+<aside id="sheet" class="sheet" role="dialog" aria-modal="true" aria-labelledby="sheet-title" hidden>
+  <div class="sheet-h">
+    <div><h2 id="sheet-title">Seansı düzenle</h2><p class="muted" id="sheet-sub">Saatler merkez saat dilimindedir: Europe/Istanbul.</p></div>
+    <button type="button" class="btn ghost icon sm" id="sheet-x" aria-label="Kapat"><i data-i="x"></i></button>
+  </div>
+  <div class="sheet-b" id="step1">
+    <div class="form-grid two-col">
+      <div class="field"><label class="label" for="e-bas">Başlangıç</label><input class="input tnum" id="e-bas" type="text" inputmode="numeric" pattern="[0-2][0-9]:[0-5][0-9]" placeholder="SS:DD" value="14:30"></div>
+      <div class="field"><label class="label" for="e-bit">Bitiş</label><input class="input tnum" id="e-bit" type="text" inputmode="numeric" pattern="[0-2][0-9]:[0-5][0-9]" placeholder="SS:DD" value="15:30"></div>
+      <div class="field wide"><label class="label" for="e-top">Toplam kontenjan<span class="hint">Oda sınırı 12</span></label><input class="input tnum" id="e-top" type="number" value="12" min="0" max="12"><span class="hint">Mevcut rezervasyonlar iptal edilmez.</span></div>
+    </div>
+    <div class="opt-row">
+      <div><p class="t">Kategori kontenjanı kullan</p><p class="d">Erkek ve kadın yerlerini ayrı say.</p></div>
+      <input type="checkbox" class="switch" id="e-cat" role="switch" aria-label="Kategori kontenjanı kullan" checked>
+    </div>
+    <div class="form-grid two-col" id="e-cats">
+      <div class="field"><label class="label" for="e-m">Erkek</label><input class="input tnum" id="e-m" type="number" value="3" min="0"></div>
+      <div class="field"><label class="label" for="e-f">Kadın</label><input class="input tnum" id="e-f" type="number" value="9" min="0"></div>
+    </div>
+    <fieldset class="scope">
+      <legend class="label">Değişiklik kapsamı</legend>
+      <label class="opt"><input type="radio" name="scope" value="single" checked><span><b>Yalnız bu seans</b><small>4 Kasım</small></span></label>
+      <label class="opt"><input type="radio" name="scope" value="future"><span><b>Bu ve sonraki seanslar</b><small>Aynı programın gelecekteki açık seansları</small></span></label>
+    </fieldset>
+    <div class="field"><label class="label" for="e-neden">Gerekçe<span class="hint">İsteğe bağlı</span></label><textarea class="input" id="e-neden" rows="2" placeholder="Örn. Salon bakımı nedeniyle süre uzatıldı"></textarea></div>
+  </div>
+  <div class="sheet-b" id="step2" hidden>
+    <p class="muted" style="margin-bottom:12px">Uygulamadan önce değişecek seansları kontrol et. Önizleme 10 dakika geçerlidir.</p>
+    <h3 class="sub" id="aff-title">Değişecek seanslar (1)</h3>
+    <ul class="aff" id="aff-list"></ul>
+  </div>
+  <div class="sheet-f" id="foot1"><button type="button" class="btn outline" id="e-cancel">Vazgeç</button><button type="button" class="btn" id="e-preview">Değişikliği önizle</button></div>
+  <div class="sheet-f" id="foot2" hidden><button type="button" class="btn outline" id="e-back">Forma dön</button><button type="button" class="btn" id="e-apply">Değişiklikleri uygula</button></div>
+</aside>

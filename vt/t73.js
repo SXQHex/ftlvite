@@ -1,0 +1,10 @@
+const {chromium}=require('playwright');
+(async()=>{const b=await chromium.launch();const errs=[];
+const p=await (await b.newContext({viewport:{width:1280,height:900}})).newPage();p.setDefaultTimeout(6000);p.on('pageerror',e=>errs.push('PE '+e.message));p.on('console',m=>{if(m.type()==='error'&&!/font|ERR_|net::/i.test(m.text()))errs.push(m.text())});await p.route(/fonts\./,r=>r.abort());await p.goto('file://'+process.cwd()+'/test2.html');
+const go=async h=>{await p.evaluate(x=>location.hash=x,h);await p.waitForTimeout(300)};
+await go('#a-kayit');await p.fill('#ax-sn','Yeni Sahip');await p.fill('#ax-se','sahip@ornek.test');await p.fill('#ax-sp','parola12345');await p.check('#ax-sc');await p.click('#ax-sf button[type=submit]');await p.waitForTimeout(300);
+await p.click('#ax-vopen');await go('#a-giris');await p.fill('#ax-le','sahip@ornek.test');await p.fill('#ax-lp','parola12345');await p.click('#ax-lf button[type=submit]');await p.waitForTimeout(400);
+await p.fill('#ax-kn','Ay Dans Evi');await p.fill('#ax-kc','Üsküdar');await p.click('#ax-kgo');await p.click('#ax-kskip');await p.waitForTimeout(400);
+await go('#ayarlar');await p.click('[data-stab=org]');await p.click('#org-op');await p.waitForTimeout(300);
+console.log('queue has',await p.evaluate(()=>/Ay Dans Evi/.test(document.getElementById('op-queue').textContent)&&/sahip@ornek.test/.test(document.getElementById('op-queue').textContent)),await p.evaluate(()=>document.querySelectorAll('#op-queue li').length));
+console.log('ERRS',errs.length?errs.join('|'):'none');await b.close()})();

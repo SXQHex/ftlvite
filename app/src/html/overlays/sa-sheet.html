@@ -1,0 +1,29 @@
+<aside id="sa-sheet" class="sheet" role="dialog" aria-modal="true" aria-labelledby="sa-title" hidden>
+  <div class="sheet-h">
+    <div><h2 id="sa-title">Seans ekle</h2><p class="muted">Saatler merkez saat dilimindedir: Europe/Istanbul.</p></div>
+    <button type="button" class="btn ghost icon sm" id="sa-x" aria-label="Kapat"><i data-i="x"></i></button>
+  </div>
+  <form class="sheet-b" id="sa-form" novalidate>
+    <div class="field"><span class="label">Tür</span>
+      <div class="seg" role="group" aria-label="Seans türü" id="sa-mode"><button type="button" data-m="one" aria-pressed="false">Tek seans</button><button type="button" data-m="series" aria-pressed="true">Haftalık seri</button></div>
+      <span class="hint" id="sa-mode-h">Her hafta aynı gün ve saatte açılan sabit grup.</span>
+    </div>
+    <div class="form-grid two-col">
+      <div class="field"><label class="label" for="sa-type">Ders türü</label><select class="select" id="sa-type"></select></div>
+      <div class="field"><label class="label" for="sa-coach">Eğitmen<span class="hint">Dersi veren</span></label><select class="select" id="sa-coach"></select></div>
+      <div class="field"><label class="label" for="sa-room">Salon</label><select class="select" id="sa-room"><option>Salon A</option><option>Salon B</option><option>Stüdyo C</option></select></div>
+      <div class="field"><label class="label" for="sa-cap">Kontenjan<span class="hint" id="sa-cap-h"></span></label><input class="input tnum" id="sa-cap" type="number" min="1"></div>
+      <div class="field"><label class="label" for="sa-date" id="sa-date-l">İlk seans</label><input class="input tnum" id="sa-date" type="date" min="2026-11-04" value="2026-11-12"></div>
+      <div class="field"><label class="label" for="sa-time">Başlangıç</label><input class="input tnum" id="sa-time" type="time" step="900" value="19:00"></div>
+      <div class="field"><label class="label" for="sa-len">Süre</label><select class="select" id="sa-len"><option value="45">45 dk</option><option value="60">60 dk</option><option value="75">75 dk</option><option value="90">90 dk</option><option value="120">120 dk</option></select></div>
+      <div class="field" id="sa-weeks-w"><label class="label" for="sa-weeks">Seri uzunluğu</label><select class="select" id="sa-weeks"><option value="4">4 hafta</option><option value="8" selected>8 hafta</option><option value="12">12 hafta</option></select></div>
+    </div>
+    <div class="field" id="sa-days-w"><span class="label">Hangi günler</span>
+      <div class="seg" role="group" aria-label="Günler" id="sa-days"></div>
+    </div>
+    <div><p class="sub" id="sa-prev-t">Oluşacak seanslar</p><ul class="aff" id="sa-prev"></ul></div>
+    <p class="mg-warn" id="sa-err" hidden><i data-i="ban"></i><span></span></p>
+    <p class="note"><i data-i="lock"></i><span>Seanslar rezervasyona hemen açılır. Sonradan her seans tek tek taşınır ya da iptal edilir.</span></p>
+  </form>
+  <div class="sheet-f"><button type="button" class="btn outline" id="sa-cancel">Vazgeç</button><button type="button" class="btn" id="sa-ok" disabled>Seriyi oluştur</button></div>
+</aside>

@@ -1,0 +1,24 @@
+<section class="view" data-view="egt-seans" hidden>
+        <a class="back" href="#egt-bugun" id="es-back"><i data-i="arrowleft"></i><span>Bugün</span></a>
+        <div class="page-head"><div><h1 id="es-title"></h1><div class="badges" id="es-badges"></div></div></div>
+        <div class="card facts" id="es-facts"></div>
+        <div id="es-tz"></div>
+        <div class="card">
+          <div class="card-h"><h2>Yoklama</h2><p id="es-sub"></p></div>
+          <div id="es-start" class="card-c" style="display:grid;gap:12px">
+            <div class="form-grid" style="grid-template-columns:repeat(2,minmax(0,1fr))">
+              <div class="field"><span class="label">Planlanan başlangıç</span><input class="input tnum" id="es-plan" readonly></div>
+              <div class="field"><label class="label" for="es-act">Fiilî başlangıç<span class="hint">Stüdyo saati</span></label><input class="input tnum" id="es-act" type="time" step="300"></div>
+              <div class="field wide" id="es-why-w" hidden><label class="label" for="es-why">Gerekçe<span class="hint">Planlanandan farklıysa zorunlu, geçmişe yazılır</span></label><textarea class="input" id="es-why" rows="2" placeholder="Örn. Önceki ders uzadı, grup 10 dk geç başladı"></textarea></div>
+            </div>
+            <p class="note" id="es-sh" hidden></p>
+            <div><button type="button" class="btn" id="es-go"><i data-i="play"></i>Yoklamayı başlat</button></div>
+          </div>
+          <div id="es-live" hidden>
+            <div class="toolbar"><span class="status tnum" id="es-sum"></span><span class="badge soft" id="es-draft" style="margin-left:auto">Taslak otomatik kaydedilir</span></div>
+            <ul class="att-list" id="es-list"></ul>
+            <p class="note" id="es-ae" hidden style="margin:0 20px 16px"></p>
+            <div class="card-f"><span class="status" id="es-hint"></span><span style="display:flex;gap:8px"><button type="button" class="btn outline" id="es-fix" hidden><i data-i="pencil"></i>Düzeltme iste</button><button type="button" class="btn" id="es-close" disabled>Yoklamayı kapat</button></span></div>
+          </div>
+        </div>
+      </section>

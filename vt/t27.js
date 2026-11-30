@@ -1,0 +1,13 @@
+const {chromium}=require('playwright');const fs=require('fs');
+(async()=>{const s=fs.readFileSync('ftksaas-tasarim.html','utf8');
+fs.writeFileSync('test2.html','<!doctype html><html lang="tr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"></head><body>'+s.replace('var SHARED = {};','var SHARED = {}; window.__SH = SHARED;')+'</body></html>');
+const b=await chromium.launch();const errs=[];
+const p=await (await b.newContext({viewport:{width:1280,height:900}})).newPage();p.on('pageerror',e=>errs.push('PE '+e.message));await p.route(/fonts\./,r=>r.abort());await p.goto('file://'+process.cwd()+'/test2.html');
+const n=()=>p.locator('#lt-n-tasks').innerText();
+const n0=await n();
+const r1=await p.evaluate(()=>window.__SH.taskAdd(window.__SH.stu()[2].id,'Paket yenilemesi için ara','Ayşe Y.'));
+const r2=await p.evaluate(()=>window.__SH.taskAdd(window.__SH.stu()[2].id,'Paket yenilemesi için ara','Ayşe Y.'));
+console.log(n0,'->',await n(),r1,r2);
+await p.evaluate(()=>location.hash='#adaylar');await p.waitForTimeout(150);await p.click('[data-lt=tasks]');await p.waitForTimeout(100);
+console.log((await p.locator('#lt-body').innerText()).replace(/\n/g,' ').match(/Paket yenilemesi[^.]{0,40}/g));
+console.log('ERR',errs);await b.close()})();

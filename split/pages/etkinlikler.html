@@ -1,0 +1,22 @@
+<section class="view" data-view="etkinlikler" hidden>
+        <div class="page-head">
+          <div>
+            <h1>Etkinlikler</h1>
+            <p>Atölyeler ve paketli Pratik geceleri. Etkinlik kontenjanı ders kontenjanından ayrıdır.</p>
+          </div>
+          <div class="page-actions"><button type="button" class="btn" id="ev-add"><i data-i="plus"></i>Etkinlik ekle</button></div>
+        </div>
+        <div class="kpis" id="ev-kpi"></div>
+        <div class="card">
+          <div class="toolbar">
+            <div class="searchbox"><i data-i="search"></i><input class="input" id="ev-q" placeholder="Etkinlik ara" aria-label="Etkinlik ara"></div>
+            <div class="seg" role="group" aria-label="Durum" id="ev-f" style="margin-left:auto;max-width:100%;overflow-x:auto">
+              <button type="button" data-f="all" aria-pressed="true">Tümü</button><button type="button" data-f="pub" aria-pressed="false">Yayında</button><button type="button" data-f="draft" aria-pressed="false">Taslak</button><button type="button" data-f="done" aria-pressed="false">Tamamlandı</button><button type="button" data-f="cancel" aria-pressed="false">İptal</button>
+            </div>
+          </div>
+          <div class="table-wrap" style="padding:0 20px 4px">
+            <table class="list"><thead><tr><th>Etkinlik</th><th>Tarih</th><th>Mekân</th><th class="r">Kayıt</th><th>Ücret</th><th>Durum</th></tr></thead><tbody id="ev-body"></tbody></table>
+          </div>
+          <div class="card-f"><span class="status tnum" id="ev-cnt"></span><span class="status">Paketli Pratik ücretsizdir, yalnızca izinli ürünü olan üye kayıt olur ve ders hakkı değişmez.</span></div>
+        </div>
+      </section>

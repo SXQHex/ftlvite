@@ -1,0 +1,28 @@
+<section class="view" data-view="gelen-kutusu" hidden>
+        <div class="page-head">
+          <div>
+            <h1>Gelen kutusu</h1>
+            <p>Üyelerden gelen mesajlar ve işlem gerektiren uyarılar.</p>
+          </div>
+          <div class="page-actions"><button type="button" class="btn outline" id="ib-all">Tümünü okundu yap</button></div>
+        </div>
+        <div class="ib">
+          <div class="card ib-list">
+            <div class="toolbar">
+              <div class="searchbox"><i data-i="search"></i><input class="input" id="ib-search" placeholder="İletilerde ara" aria-label="İletilerde ara"></div>
+              <div class="seg" role="group" aria-label="Süzgeç" id="ib-filter">
+                <button type="button" data-f="all" aria-pressed="true">Tümü</button>
+                <button type="button" data-f="unread" aria-pressed="false">Okunmamış</button>
+                <button type="button" data-f="todo" aria-pressed="false">İşlem bekleyen</button>
+                <button type="button" data-f="arch" aria-pressed="false">Arşiv</button>
+              </div>
+            </div>
+            <div class="ib-hd"><label><input type="checkbox" id="ib-sa" aria-label="Görünen iletilerin tümünü seç"><span id="ib-bt">Tümünü seç</span></label>
+              <div class="ib-bulk" id="ib-bulk" hidden><button type="button" class="btn outline sm" data-bk="read">Okundu yap</button><button type="button" class="btn outline sm" data-bk="unread">Okunmadı yap</button><button type="button" class="btn outline sm" data-bk="arch" id="ib-bk-arch">Arşivle</button><button type="button" class="btn outline sm" data-bk="del">Sil</button></div></div>
+            <div id="ib-rows"></div>
+            <div class="ib-undo" id="ib-undo" role="status" hidden><span id="ib-undo-t"></span><button type="button" class="btn ghost sm" id="ib-undo-b" style="margin-left:auto">Geri al</button></div>
+            <div class="card-f"><span class="status tnum" id="ib-count"></span></div>
+          </div>
+          <aside class="card ib-detail" id="ib-detail" aria-label="İleti ayrıntısı"></aside>
+        </div>
+      </section>

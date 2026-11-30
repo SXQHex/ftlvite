@@ -1,0 +1,13 @@
+<aside id="fn-sheet" class="sheet" role="dialog" aria-modal="true" aria-labelledby="fn-title" hidden>
+  <div class="sheet-h">
+    <div><h2 id="fn-title">Tahsilat al</h2><p class="muted" id="fn-sub">Üyenin ödemesini kaydet. Tutar önce açık borçtan düşer.</p></div>
+    <button type="button" class="btn ghost icon sm" id="fn-x" aria-label="Kapat"><i data-i="x"></i></button>
+  </div>
+  <form class="sheet-b" id="fn-form" novalidate>
+    <div class="field"><label class="label" for="fn-uye">Üye</label><select class="select" id="fn-uye"></select><span class="hint tnum" id="fn-debt-hint"></span></div>
+    <div class="field"><label class="label" for="fn-amt">Tutar<span class="hint">₺</span></label><input class="input tnum" id="fn-amt" inputmode="numeric" autocomplete="off"></div>
+    <div class="field"><span class="label">Yöntem</span><div class="seg" role="group" aria-label="Yöntem" id="fn-m"><button type="button" aria-pressed="true">Nakit</button><button type="button" aria-pressed="false">Kart</button><button type="button" aria-pressed="false">Havale</button></div></div>
+    <div class="field"><label class="label" for="fn-note">Not<span class="hint">İsteğe bağlı</span></label><input class="input" id="fn-note" autocomplete="off"></div>
+  </form>
+  <div class="sheet-f"><button type="button" class="btn outline" id="fn-cancel">Vazgeç</button><button type="button" class="btn" id="fn-save" disabled>Tahsilatı kaydet</button></div>
+</aside>

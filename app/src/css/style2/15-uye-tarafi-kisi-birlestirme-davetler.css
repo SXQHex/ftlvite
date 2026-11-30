@@ -1,0 +1,36 @@
+/* ---------- Üye tarafı: kişi birleştirme, davetler ve hesaplar, adaylar ---------- */
+.mg { grid-template-columns: 21rem minmax(0, 1fr); }
+.mg > * { min-width: 0; }
+.mg-item { display: grid; gap: 0.25rem; width: 100%; padding: 0.75rem 1rem; border: 0; border-top: 1px solid var(--border); background: transparent; text-align: left; cursor: pointer; transition: background 0.12s; }
+.mg-item:hover { background: color-mix(in oklab, var(--muted) 60%, transparent); }
+.mg-item[aria-selected="true"] { background: var(--accent); }
+.mg-item:focus-visible { outline: 2px solid var(--foreground); outline-offset: -2px; }
+.mg-item .pair { display: flex; align-items: center; gap: 0.5rem; font-weight: 500; }
+.mg-item small { color: var(--muted-foreground); font-size: 0.75rem; }
+table.cmp td { padding-block: 0.5625rem; vertical-align: top; }
+table.cmp td:first-child { width: 8.5rem; color: var(--muted-foreground); }
+table.cmp tr.df td:not(:first-child) { font-weight: 500; }
+table.cmp th.keep { color: var(--foreground); }
+table.cmp th, table.cmp td { padding-right: 1rem; }
+.mg-warn { display: flex; gap: 0.5rem; align-items: flex-start; padding: 0.625rem 0.75rem; border: 1px solid color-mix(in oklab, var(--destructive) 40%, var(--border)); border-radius: 0.5rem; color: var(--destructive); font-size: 0.8125rem; }
+.mg-warn .ic { margin-top: 2px; }
+.fn { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); margin-bottom: 1rem; overflow: hidden; }
+.fn button { display: grid; gap: 2px; padding: 0.75rem 1rem; border: 0; background: transparent; text-align: left; cursor: pointer; transition: background 0.12s; }
+.fn button + button { border-left: 1px solid var(--border); }
+.fn button:hover { background: color-mix(in oklab, var(--muted) 60%, transparent); }
+.fn button[aria-pressed="true"] { background: var(--accent); }
+.fn button:focus-visible { outline: 2px solid var(--foreground); outline-offset: -2px; }
+.fn .l { font-size: 0.75rem; color: var(--muted-foreground); white-space: nowrap; }
+.fn b { font-size: 1.25rem; font-weight: 600; line-height: 1.3; }
+.due-late { color: var(--now); font-weight: 500; }
+.due-today { font-weight: 500; }
+table.list td .pk-sub-p.due-late { color: var(--now); }
+#ld-sheet .form-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+#ld-sheet .field.wide { grid-column: 1 / -1; }
+.uh-act { display: flex; justify-content: flex-end; gap: 0.25rem; flex-wrap: nowrap; }
+@media (max-width: 1180px) { .mg { grid-template-columns: minmax(0, 1fr); } }
+@media (max-width: 900px) {
+  .fn { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .fn button:nth-child(odd) { border-left: 0; }
+  .fn button:nth-child(n+3) { border-top: 1px solid var(--border); }
+}

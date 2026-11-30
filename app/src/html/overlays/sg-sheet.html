@@ -1,0 +1,13 @@
+<aside id="sg-sheet" class="sheet" role="dialog" aria-modal="true" aria-labelledby="sg-title" hidden>
+  <div class="sheet-h">
+    <div><h2 id="sg-title"></h2><p class="muted" id="sg-sub"></p></div>
+    <button type="button" class="btn ghost icon sm" id="sg-x" aria-label="Kapat"><i data-i="x"></i></button>
+  </div>
+  <form class="sheet-b" id="sg-form" novalidate style="display:grid;gap:16px;align-content:start">
+    <div class="field"><label class="label" for="sg-n">Segment adı</label><input class="input" id="sg-n" autocomplete="off" placeholder="Örn. Paketi bitmek üzere olanlar"></div>
+    <div class="field"><span class="label">Koşullar<span class="hint">Hepsi birlikte sağlanmalı</span></span><div id="sg-conds" style="display:grid;gap:8px"></div><select class="select" id="sg-add" aria-label="Koşul ekle" style="margin-top:4px"></select></div>
+    <div><p class="sub">Şu an eşleşen</p><ul class="aff" id="sg-res"></ul></div>
+    <p class="mg-warn" id="sg-err" hidden><i data-i="ban"></i><span></span></p>
+  </form>
+  <div class="sheet-f"><button type="button" class="btn ghost" id="sg-del" style="margin-right:auto">Segmenti sil</button><button type="button" class="btn outline" id="sg-cancel">Vazgeç</button><button type="button" class="btn" id="sg-save" disabled>Kaydet</button></div>
+</aside>

@@ -1,0 +1,52 @@
+<section class="view" data-view="uye-hesaplar" hidden>
+        <a class="back" href="#uyeler"><i data-i="arrowleft"></i>Üyeler</a>
+        <div class="page-head">
+          <div>
+            <h1>Davetler ve hesaplar</h1>
+            <p>Yeni üye davetleri ve üyelerin giriş hesapları. Hesap, üyenin kendi e-postasıyla açılır.</p>
+          </div>
+          <div class="page-actions"><button type="button" class="btn" id="uh-new"><i data-i="userplus"></i>Üye davet et</button></div>
+        </div>
+        <div class="kpis" id="uh-kpi"></div>
+        <div class="card">
+          <div class="card-h" style="padding-bottom:12px;border-bottom:1px solid var(--border)">
+            <div class="tabs" role="tablist" aria-label="Bölümler">
+              <button type="button" role="tab" data-uhtab="inv" aria-selected="true">Davetler <span class="pill-n tnum" id="uh-n-inv"></span></button>
+              <button type="button" role="tab" data-uhtab="acc" aria-selected="false">Hesap bağlantıları <span class="pill-n tnum" id="uh-n-acc"></span></button>
+            </div>
+          </div>
+          <div data-uhpanel="inv">
+            <div class="toolbar">
+              <div class="seg" role="group" aria-label="Davet durumu" id="uh-ifilter">
+                <button type="button" data-f="open" aria-pressed="true">Açık</button>
+                <button type="button" data-f="closed" aria-pressed="false">Kapanan</button>
+                <button type="button" data-f="all" aria-pressed="false">Tümü</button>
+              </div>
+            </div>
+            <div class="table-wrap" style="padding:0 20px 4px">
+              <table class="list static" style="min-width:44rem">
+                <thead><tr><th>Davet edilen</th><th>Gönderildi</th><th>Geçerlilik</th><th>Durum</th><th></th></tr></thead>
+                <tbody id="uh-ibody"></tbody>
+              </table>
+            </div>
+            <div class="card-f"><span class="status">Davet 7 gün geçerlidir. Bir davet en çok 3 kez yeniden gönderilir.</span></div>
+          </div>
+          <div data-uhpanel="acc" hidden>
+            <div class="toolbar">
+              <div class="searchbox"><i data-i="search"></i><input class="input" id="uh-asearch" placeholder="Üye ara" aria-label="Üye ara"></div>
+              <div class="seg" role="group" aria-label="Hesap durumu" id="uh-afilter">
+                <button type="button" data-f="all" aria-pressed="true">Tümü</button>
+                <button type="button" data-f="linked" aria-pressed="false">Bağlı</button>
+                <button type="button" data-f="open" aria-pressed="false">Bağlı değil</button>
+              </div>
+            </div>
+            <div class="table-wrap" style="padding:0 20px 4px">
+              <table class="list static" style="min-width:44rem">
+                <thead><tr><th>Üye</th><th>Hesap</th><th>Bağlandı</th><th>Son giriş</th><th></th></tr></thead>
+                <tbody id="uh-abody"></tbody>
+              </table>
+            </div>
+            <div class="card-f"><span class="status"><i data-i="lock" style="vertical-align:-3px"></i> E-posta ve telefonu yalnızca üyenin kendisi değiştirir. Burada yalnızca hesap bağlantısı yönetilir.</span></div>
+          </div>
+        </div>
+      </section>
