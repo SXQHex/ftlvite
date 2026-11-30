@@ -1,0 +1,49 @@
+<aside id="pk-sheet" class="sheet" role="dialog" aria-modal="true" aria-labelledby="pk-title" hidden>
+  <div class="sheet-h">
+    <div><h2 id="pk-title">Yeni paket</h2><p class="muted" id="pk-sub">Üyelere satışta görünecek paketi tanımla.</p></div>
+    <button type="button" class="btn ghost icon sm" id="pk-x" aria-label="Kapat"><i data-i="x"></i></button>
+  </div>
+  <form class="sheet-b" id="pk-form" novalidate>
+    <div class="field"><label class="label" for="pk-ad">Paket adı</label><input class="input" id="pk-ad" placeholder="Örn. 8 derslik paket" autocomplete="off"></div>
+    <div class="field"><span class="label">Tür</span>
+      <div class="seg" role="group" aria-label="Paket türü" id="pk-tur"><button type="button" data-t="c" aria-pressed="true">Ders sayılı</button><button type="button" data-t="t" aria-pressed="false">Süreli, sınırsız</button></div>
+    </div>
+    <div class="form-grid two-col">
+      <div class="field" id="pk-f-ders"><label class="label" for="pk-ders">Ders sayısı</label><input class="input tnum" id="pk-ders" inputmode="numeric" value="8"></div>
+      <div class="field"><label class="label" for="pk-gun">Geçerlilik<span class="hint">gün</span></label><input class="input tnum" id="pk-gun" inputmode="numeric" value="90"></div>
+      <div class="field"><label class="label" for="pk-fiyat">Fiyat<span class="hint">₺</span></label><input class="input tnum" id="pk-fiyat" inputmode="numeric" value="1200"></div>
+      <div class="field" id="pk-f-birim"><span class="label">Ders başına</span><input class="input tnum" id="pk-birim" readonly value="₺150"></div>
+    </div>
+    <fieldset class="scope" id="pk-kapsam">
+      <legend class="label">Hangi derslerde geçerli</legend>
+      <label class="opt"><input type="checkbox" value="Grup dersleri" checked><span><b>Grup dersleri</b><small>Salsa, bachata, tango, pilates</small></span></label>
+      <label class="opt"><input type="checkbox" value="Özel ders"><span><b>Özel ders</b><small>Bire bir seanslar</small></span></label>
+      <label class="opt"><input type="checkbox" value="Atölye ve etkinlik"><span><b>Atölye ve etkinlik</b><small>Hafta sonu atölyeleri, pratik geceleri</small></span></label>
+    </fieldset>
+    <div class="field"><span class="label">Kullanım sınırı</span>
+      <div class="form-grid two-col"><select class="select" id="pk-q" aria-label="Dönem"><option value="none">Yok</option><option value="week">Haftalık</option><option value="month">Aylık</option></select><div class="field" id="pk-qn-w" hidden><input class="input tnum" id="pk-qn" inputmode="numeric" value="1" aria-label="Dönemde en fazla ders"></div></div>
+      <span class="hint">Dönem içinde kullanılabilecek en fazla ders sayısı.</span></div>
+    <div class="opt-row"><div><p class="t"><label for="pk-frz">Dondurmaya izin ver</label></p><p class="d">Üye hakkını dondurabilir, süre uzar.</p></div><input type="checkbox" class="switch" id="pk-frz" role="switch" checked></div>
+    <div class="field" id="pk-frzd-w"><label class="label" for="pk-frzd">Dondurma süresi<span class="hint">en fazla gün</span></label><input class="input tnum" id="pk-frzd" inputmode="numeric" value="30" style="max-width:6rem"></div>
+    <div class="field" id="pk-f-nv"><label class="label" for="pk-nv">Negatif limitte ders değeri<span class="hint">₺</span></label><input class="input tnum" id="pk-nv" inputmode="numeric" style="max-width:8rem"><span class="hint">Hakkı biten üyenin ek dersi bu değerle izlenir.</span></div>
+    <div class="opt-row">
+      <div><p class="t">Satışta</p><p class="d">Kapalıyken yeni satış yapılamaz, mevcut haklar sürer.</p></div>
+      <input type="checkbox" class="switch" id="pk-on" role="switch" aria-label="Satışta" checked>
+    </div>
+    <p class="note" id="pk-info"><i data-i="lock"></i><span>Fiyat ve koşullar yeni sürüm olarak yayınlanır. Yalnızca bundan sonraki satışlar etkilenir.</span></p>
+    <p class="note" id="pk-draft" hidden><i data-i="pencil"></i><span>Yayınlanmamış taslak yüklendi. Satışta yayınlanan sürüm sürüyor.</span><button type="button" class="btn ghost sm" id="pk-draft-x" style="margin-left:auto">Taslağı sil</button></p>
+    <p class="mg-warn" id="pk-err" hidden><i data-i="ban"></i><span></span></p>
+    <div id="pk-hist" hidden style="display:grid;gap:16px"><div><p class="sub">Sürümler</p><ul class="aff" id="pk-ver"></ul></div><div><p class="sub">Son satışlar</p><ul class="aff" id="pk-sales"></ul></div></div>
+  </form>
+  <div class="sheet-b" id="pk-pub" hidden style="display:grid;gap:16px;align-content:start">
+    <div><p class="sub">Değişiklikler</p><ul class="aff" id="pk-pub-ch"></ul></div>
+    <div><p class="sub">Etki</p><ul class="aff" id="pk-pub-eff"></ul></div>
+    <div class="field"><label class="label" for="pk-pub-note">Sürüm notu<span class="hint">İsteğe bağlı, geçmişe yazılır</span></label><input class="input" id="pk-pub-note" placeholder="Örn. Kasım fiyat güncellemesi"></div>
+    <label class="opt"><input type="checkbox" id="pk-pub-ok"><span><b>Etkiyi okudum</b><small>Mevcut haklar eski sürümle sürer</small></span></label>
+  </div>
+  <div class="sheet-f" id="pk-f2" hidden style="justify-content:space-between"><button type="button" class="btn ghost" id="pk-back" style="color:var(--foreground)">Geri</button><div style="display:flex;gap:8px"><button type="button" class="btn outline" id="pk-draftsave">Taslak olarak sakla</button><button type="button" class="btn" id="pk-go" disabled>Yayınla</button></div></div>
+  <div class="sheet-f" id="pk-f1" style="justify-content:space-between">
+    <button type="button" class="btn ghost" id="pk-arc"><i data-i="archive"></i><span id="pk-arc-t">Arşivle</span></button>
+    <div style="display:flex;gap:8px"><button type="button" class="btn outline" id="pk-cancel">Vazgeç</button><button type="button" class="btn" id="pk-save" disabled>Paketi ekle</button></div>
+  </div>
+</aside>

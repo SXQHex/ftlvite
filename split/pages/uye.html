@@ -1,0 +1,20 @@
+<section class="view" data-view="uye" hidden>
+        <a class="back" href="#uyeler"><i data-i="arrowleft"></i>Üyeler</a>
+        <div id="pf-head"></div>
+        <div class="kpis" id="pf-kpi"></div>
+        <div class="detail">
+          <div class="card">
+            <div class="card-h" style="padding-bottom:12px;border-bottom:1px solid var(--border)">
+              <div class="tabs" role="tablist" aria-label="Üye bölümleri">
+                <button type="button" role="tab" data-ptab="haklar" aria-selected="true">Haklar</button>
+                <button type="button" role="tab" data-ptab="rez" aria-selected="false">Rezervasyon ve yoklama</button>
+                <button type="button" role="tab" data-ptab="odeme" aria-selected="false">Ödemeler</button>
+              </div>
+            </div>
+            <div data-ppanel="haklar" id="pf-haklar"></div>
+            <div data-ppanel="rez" id="pf-rez" hidden></div>
+            <div data-ppanel="odeme" id="pf-odeme" hidden></div>
+          </div>
+          <aside class="stack" id="pf-side"></aside>
+        </div>
+      </section>

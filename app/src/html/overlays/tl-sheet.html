@@ -1,0 +1,28 @@
+<aside id="tl-sheet" class="sheet" role="dialog" aria-modal="true" aria-labelledby="tl-title" hidden>
+  <div class="sheet-h">
+    <div><h2 id="tl-title"></h2><p class="muted tnum" id="tl-sub"></p></div>
+    <button type="button" class="btn ghost icon sm" id="tl-x" aria-label="Kapat"><i data-i="x"></i></button>
+  </div>
+  <div class="sheet-b">
+    <div id="tl-p-view" style="display:grid;gap:16px">
+      <div id="tl-state"></div>
+      <p class="ib-text ib-quote" id="tl-note"></p>
+      <div><p class="sub">Uygunluk</p><ul class="aff" id="tl-elig"></ul></div>
+    </div>
+    <div id="tl-p-reject" hidden style="display:grid;gap:16px">
+      <div class="field"><label class="label" for="tl-why">Ret gerekçesi<span class="hint">Zorunlu, üyeye iletilir</span></label><textarea class="input" id="tl-why" rows="3" placeholder="Örn. Eğitmen o gün izinli"></textarea></div>
+    </div>
+    <div id="tl-p-alt" hidden style="display:grid;gap:16px">
+      <div class="form-grid two-col">
+        <div class="field"><label class="label" for="tl-ad">Gün</label><input class="input tnum" id="tl-ad" type="date" value="2026-11-07"></div>
+        <div class="field"><label class="label" for="tl-at">Başlangıç<span class="hint">60 dk</span></label><select class="select tnum" id="tl-at"></select></div>
+      </div>
+      <div class="field"><label class="label" for="tl-an">Not<span class="hint">İsteğe bağlı</span></label><textarea class="input" id="tl-an" rows="2" placeholder="Üyeye kısa bir not"></textarea></div>
+      <p class="note" id="tl-alt-eff"></p>
+    </div>
+    <div id="tl-p-ok" hidden style="display:grid;gap:16px">
+      <div><p class="sub">Onaylayınca</p><ul class="aff" id="tl-ok-l"></ul></div>
+    </div>
+  </div>
+  <div class="sheet-f" id="tl-foot"></div>
+</aside>

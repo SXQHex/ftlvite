@@ -1,0 +1,17 @@
+<aside id="ag-sheet" class="sheet" role="dialog" aria-modal="true" aria-labelledby="ag-title" hidden>
+  <div class="sheet-h"><div><h2 id="ag-title"></h2><p class="muted" id="ag-sub"></p></div><button type="button" class="btn ghost icon sm" id="ag-x" aria-label="Kapat"><i data-i="x"></i></button></div>
+  <form class="sheet-b" id="ag-form" novalidate>
+    <div class="field"><span class="label">Ücret modeli</span><div class="seg" role="group" aria-label="Ücret modeli" id="ag-model"><button type="button" data-m="seans" aria-pressed="true">Seans başı</button><button type="button" data-m="saat" aria-pressed="false">Saatlik</button><button type="button" data-m="katilim" aria-pressed="false">Katılımcı başı</button></div><span class="hint" id="ag-mh"></span></div>
+    <div class="form-grid two-col">
+      <div class="field"><label class="label" for="ag-amt" id="ag-al">Seans ücreti<span class="hint">₺</span></label><input class="input tnum" id="ag-amt" inputmode="numeric"></div>
+      <div class="field" id="ag-min-w"><label class="label" for="ag-min">Asgari ücret<span class="hint">₺ seans başı</span></label><input class="input tnum" id="ag-min" inputmode="numeric"></div>
+      <div class="field" style="grid-column:1/-1"><label class="label" for="ag-from">Yürürlük tarihi<span class="hint">Geçmişe uygulanmaz</span></label><input class="input tnum" id="ag-from" type="date" min="2026-11-04" value="2026-11-05" style="max-width:10rem"></div>
+    </div>
+    <div class="field"><label class="label" for="ag-note">Sürüm notu<span class="hint">İsteğe bağlı</span></label><input class="input" id="ag-note" placeholder="Örn. Kasım ücret güncellemesi"></div>
+    <div><p class="sub">Etki</p><ul class="aff" id="ag-eff"></ul></div>
+    <div><p class="sub">Sürümler</p><ul class="aff" id="ag-hist"></ul></div>
+    <label class="opt"><input type="checkbox" id="ag-ok"><span><b>Etkiyi okudum</b><small>Mevcut hakediş satırları değişmez</small></span></label>
+    <p class="mg-warn" id="ag-err" hidden><i data-i="ban"></i><span></span></p>
+  </form>
+  <div class="sheet-f"><button type="button" class="btn outline" id="ag-cancel">Vazgeç</button><button type="button" class="btn" id="ag-save" disabled>Yeni sürümü yayınla</button></div>
+</aside>

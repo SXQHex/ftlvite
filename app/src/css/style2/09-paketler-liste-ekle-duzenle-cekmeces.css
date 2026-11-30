@@ -1,0 +1,14 @@
+/* ---------- Paketler: liste, ekle/düzenle çekmecesi, arşiv ---------- */
+table.pk td { padding-block: 0.625rem; }
+table.pk tbody tr.arc td { opacity: 0.55; }
+table.pk .switch { vertical-align: middle; }
+table.pk td:last-child, table.pk th:last-child { text-align: left; padding-right: 0.75rem; }
+.pk-sc { display: flex; flex-wrap: wrap; gap: 0.25rem; }
+.pk-sc .badge { height: 1.25rem; font-size: 0.6875rem; }
+.pk-sub-p { display: block; font-size: 0.75rem; color: var(--muted-foreground); }
+#pk-sheet .sheet-f .btn.ghost { color: var(--destructive); }
+#pk-sheet .sheet-f .btn.ghost:hover { background: color-mix(in oklab, var(--destructive) 8%, transparent); }
+#pk-sheet .sheet-f .btn.ghost[hidden] { display: none !important; }
+.opt:has(input[type="checkbox"]:checked) { border-color: var(--foreground); }
+.opt input[type="checkbox"] { accent-color: var(--primary); }
+

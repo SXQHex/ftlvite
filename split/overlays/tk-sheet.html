@@ -1,0 +1,25 @@
+<aside id="tk-sheet" class="sheet" role="dialog" aria-modal="true" aria-labelledby="tk-title" hidden>
+  <div class="sheet-h">
+    <div><h2 id="tk-title"></h2><p class="muted" id="tk-sub"></p></div>
+    <button type="button" class="btn ghost icon sm" id="tk-x" aria-label="Kapat"><i data-i="x"></i></button>
+  </div>
+  <form class="sheet-b" id="tk-form" novalidate style="display:grid;gap:16px;align-content:start;grid-auto-rows:max-content">
+    <div class="field" id="tk-who-w"><label class="label" for="tk-who">Kişi</label><select class="select" id="tk-who"></select></div>
+    <div id="tk-done-w" hidden style="display:grid;gap:12px">
+      <ul class="aff" id="tk-cur"></ul>
+      <div class="field"><label class="label" for="tk-res">Sonuç<span class="hint">Zorunlu, geçmişe yazılır</span></label><textarea class="input" id="tk-res" rows="2" placeholder="Örn. Ulaşıldı, Per 19:00 denemeye gelecek"></textarea></div>
+    </div>
+    <div id="tk-main" style="display:grid;gap:16px">
+      <div class="field"><span class="label" id="tk-kind-l">Tür</span><div class="seg" role="group" aria-label="Tür" id="tk-kind"><button type="button" data-v="Arama" aria-pressed="true">Arama</button><button type="button" data-v="WhatsApp" aria-pressed="false">WhatsApp</button><button type="button" data-v="E-posta" aria-pressed="false">E-posta</button><button type="button" data-v="Yüz yüze" aria-pressed="false">Yüz yüze</button></div></div>
+      <div class="field"><label class="label" for="tk-text" id="tk-text-l">Yapılacak</label><input class="input" id="tk-text" autocomplete="off" placeholder="Örn. Paket fiyatını ilet"></div>
+      <div class="form-grid two-col">
+        <div class="field"><label class="label" for="tk-due" id="tk-due-l">Ne zaman</label><input class="input tnum" id="tk-due" type="date" min="2026-11-04" max="2026-11-30"></div>
+        <div class="field" id="tk-own-w"><label class="label" for="tk-own">Sorumlu</label><select class="select" id="tk-own"><option>Ayşe Y.</option><option>Elif K.</option></select></div>
+      </div>
+    </div>
+    <label class="opt" id="tk-nx-w" hidden><input type="checkbox" id="tk-nx"><span><b>Sonraki takibi planla</b><small id="tk-nx-h"></small></span></label>
+    <div><p class="sub">Etki</p><ul class="aff" id="tk-eff"></ul></div>
+    <p class="mg-warn" id="tk-err" hidden><i data-i="ban"></i><span></span></p>
+  </form>
+  <div class="sheet-f"><button type="button" class="btn outline" id="tk-cancel">Vazgeç</button><button type="button" class="btn" id="tk-ok" disabled>Kaydet</button></div>
+</aside>

@@ -1,0 +1,12 @@
+const {chromium}=require('playwright');
+(async()=>{const b=await chromium.launch();const errs=[];
+const p=await (await b.newContext({viewport:{width:1280,height:900}})).newPage();p.setDefaultTimeout(6000);p.on('pageerror',e=>errs.push('PE '+e.message));p.on('console',m=>{if(m.type()==='error'&&!/font|ERR_|net::/i.test(m.text()))errs.push(m.text())});await p.route(/fonts\./,r=>r.abort());await p.goto('file://'+process.cwd()+'/test2.html');
+const dis=()=>p.evaluate(()=>document.getElementById('tm-dok').disabled);
+await p.evaluate(()=>location.hash='#ayarlar');await p.waitForTimeout(300);await p.click('[data-stab=org]');await p.click('#org-op');await p.waitForTimeout(300);
+await p.click('[data-ot=own]');await p.click('#op-po-add');await p.fill('#op-pw','secret1');await p.click('#tm-dok');await p.waitForTimeout(200);
+console.log('opts',await p.evaluate(()=>[...document.querySelectorAll('#op-pa option')].map(o=>o.textContent).join('|')),'dis',await dis());
+await p.selectOption('#op-pa','burak@platform.test');console.log('dis2',await dis());await p.fill('#op-pr','Yeni operatör');console.log('dis3',await dis());await p.click('#tm-dok');await p.waitForTimeout(200);
+console.log('owners',await p.evaluate(()=>document.querySelectorAll('[data-px]').length),await p.evaluate(()=>/Burak Sönmez/.test(document.body.innerText)),'log',await p.evaluate(()=>/Yeni operatör/.test(document.getElementById('op-log').textContent)));
+await p.click('[data-px="2"]');console.log('rm dis',await dis());await p.fill('#op-pr','Görev bitti');await p.click('#tm-dok');await p.waitForTimeout(200);console.log('owners after',await p.evaluate(()=>document.querySelectorAll('[data-px]').length));
+console.log('overflow',await p.evaluate(()=>document.documentElement.scrollWidth>innerWidth));
+console.log('ERRS',errs.length?errs.join('|'):'none');await b.close()})();

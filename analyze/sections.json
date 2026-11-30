@@ -1,0 +1,855 @@
+[
+ {
+  "i": 0,
+  "line": 146,
+  "len": 986,
+  "outerNames": [
+   "toast"
+  ],
+  "writes": [],
+  "reads": []
+ },
+ {
+  "i": 1,
+  "line": 922,
+  "len": 65186,
+  "outerNames": [
+   "MN",
+   "SHARED",
+   "saved",
+   "short",
+   "sel",
+   "snap",
+   "toast",
+   "DAY",
+   "mode",
+   "opener",
+   "base",
+   "stu",
+   "closed",
+   "swap",
+   "renderList",
+   "dock",
+   "profile",
+   "cur",
+   "step",
+   "sheet"
+  ],
+  "writes": [
+   "cal",
+   "calEff",
+   "calAll",
+   "calCoaches",
+   "next409",
+   "coachOf",
+   "openOcc"
+  ],
+  "reads": [
+   "ev",
+   "sdIssue",
+   "coachFull",
+   "sdLeave",
+   "sdWin",
+   "sd",
+   "conflict",
+   "audit",
+   "sdTeaches",
+   "frozen",
+   "pendingDocs",
+   "sdRefresh",
+   "refreshMembers"
+  ]
+ },
+ {
+  "i": 2,
+  "line": 1628,
+  "len": 19047,
+  "outerNames": [
+   "P",
+   "fil",
+   "short",
+   "SHARED",
+   "status",
+   "emptyRow",
+   "sheet",
+   "opener",
+   "sync",
+   "openSheet",
+   "closeSheet",
+   "toast",
+   "dlg",
+   "dsc",
+   "closeDlg",
+   "swap"
+  ],
+  "writes": [
+   "pkgFreeze",
+   "pkgNv"
+  ],
+  "reads": [
+   "pkgAct",
+   "finSold",
+   "audit"
+  ]
+ },
+ {
+  "i": 3,
+  "line": 1837,
+  "len": 27898,
+  "outerNames": [
+   "SHARED",
+   "fil",
+   "cur",
+   "base",
+   "emptyRow",
+   "sheet",
+   "opener",
+   "toast",
+   "mode",
+   "dlg",
+   "dsc",
+   "closeDlg",
+   "swap"
+  ],
+  "writes": [
+   "renamers",
+   "finSold",
+   "finTotals",
+   "finEvent",
+   "finPay",
+   "finDebt",
+   "finEvRows"
+  ],
+  "reads": [
+   "stu",
+   "audit",
+   "refreshMembers",
+   "ibDone",
+   "ev",
+   "memVoid"
+  ]
+ },
+ {
+  "i": 4,
+  "line": 2105,
+  "len": 17185,
+  "outerNames": [
+   "fil",
+   "sel",
+   "ic",
+   "emptyRow",
+   "swap",
+   "toast",
+   "SHARED"
+  ],
+  "writes": [
+   "ibAdd",
+   "corrOf",
+   "corrClear",
+   "ibDone"
+  ],
+  "reads": [
+   "audit",
+   "dlg"
+  ]
+ },
+ {
+  "i": 5,
+  "line": 2239,
+  "len": 83629,
+  "outerNames": [
+   "tabs",
+   "snap",
+   "form",
+   "save",
+   "cancel",
+   "base",
+   "sync",
+   "SHARED",
+   "toast",
+   "sel",
+   "cur",
+   "short",
+   "swap",
+   "dirty",
+   "P",
+   "MN"
+  ],
+  "writes": [
+   "pubCfg",
+   "rem",
+   "ownersRefresh",
+   "ownerSet",
+   "hist",
+   "histAll",
+   "resetNote",
+   "tpl",
+   "tplArchived",
+   "tpRefresh",
+   "planHas",
+   "planNeed",
+   "memLimit",
+   "memGhost",
+   "orgActive",
+   "memActive",
+   "planGhost",
+   "planPage",
+   "dlg",
+   "teamNames",
+   "planKeep",
+   "lockDlg",
+   "limitDlg",
+   "lockText",
+   "saasState",
+   "plRender",
+   "planUI"
+  ],
+  "reads": [
+   "audit",
+   "pubRender",
+   "roleTo",
+   "otRefresh",
+   "actAs",
+   "otUse",
+   "orgExtra",
+   "stu",
+   "refreshMembers",
+   "centersPlan",
+   "invOf",
+   "settleOpen",
+   "centers",
+   "sd",
+   "saasSubmit",
+   "roomsRender",
+   "centerSync"
+  ]
+ },
+ {
+  "i": 6,
+  "line": 2890,
+  "len": 22664,
+  "outerNames": [
+   "opener",
+   "SHARED",
+   "cur",
+   "swap",
+   "toast",
+   "sel"
+  ],
+  "writes": [
+   "centerLabel",
+   "centerSync",
+   "centersPlan",
+   "centers",
+   "centerDisc",
+   "centerMgr"
+  ],
+  "reads": [
+   "teamNames",
+   "audit",
+   "memActive",
+   "dlg",
+   "mcExtra",
+   "planHas"
+  ]
+ },
+ {
+  "i": 7,
+  "line": 3067,
+  "len": 19491,
+  "outerNames": [
+   "SHARED",
+   "swap",
+   "toast",
+   "form"
+  ],
+  "writes": [
+   "renamers",
+   "pplShared",
+   "mcExtra"
+  ],
+  "reads": [
+   "centers",
+   "audit",
+   "centerMgr",
+   "dlg",
+   "centerDisc"
+  ]
+ },
+ {
+  "i": 8,
+  "line": 3182,
+  "len": 28880,
+  "outerNames": [
+   "SHARED",
+   "form",
+   "swap",
+   "toast",
+   "sel"
+  ],
+  "writes": [
+   "renamers",
+   "settleOpen",
+   "orgExtra",
+   "mcExtra"
+  ],
+  "reads": [
+   "centers",
+   "tl",
+   "audit",
+   "teamNames",
+   "pplShared",
+   "dlg",
+   "finTotals",
+   "memActive"
+  ]
+ },
+ {
+  "i": 9,
+  "line": 3317,
+  "len": 14423,
+  "outerNames": [
+   "root",
+   "SHARED",
+   "form",
+   "sel",
+   "swap",
+   "toast"
+  ],
+  "writes": [
+   "orgSusp"
+  ],
+  "reads": [
+   "audit",
+   "planHas",
+   "teamNames",
+   "dlg",
+   "settleOpen",
+   "planUI",
+   "centers",
+   "ownerSet",
+   "orgActive"
+  ]
+ },
+ {
+  "i": 10,
+  "line": 3395,
+  "len": 28704,
+  "outerNames": [
+   "root",
+   "SHARED",
+   "form",
+   "addDays",
+   "swap",
+   "toast"
+  ],
+  "writes": [
+   "invOf",
+   "setupAdd",
+   "saasSubmit",
+   "opRender"
+  ],
+  "reads": [
+   "audit",
+   "dlg",
+   "plRender",
+   "roleTo",
+   "saasState",
+   "orgSusp"
+  ]
+ },
+ {
+  "i": 11,
+  "line": 3542,
+  "len": 27191,
+  "outerNames": [
+   "stu",
+   "SHARED",
+   "swap",
+   "dlg",
+   "toast"
+  ],
+  "writes": [
+   "otUse",
+   "otRefresh"
+  ],
+  "reads": [
+   "stu",
+   "rem",
+   "tpl",
+   "tplArchived",
+   "taskAdd",
+   "ibDone",
+   "tpRefresh"
+  ]
+ },
+ {
+  "i": 12,
+  "line": 3827,
+  "len": 32057,
+  "outerNames": [
+   "MN",
+   "cur",
+   "SHARED",
+   "kpi",
+   "swap",
+   "started",
+   "closed",
+   "toast",
+   "mode",
+   "ic",
+   "titles"
+  ],
+  "writes": [
+   "actAs",
+   "roleTo"
+  ],
+  "reads": [
+   "cal",
+   "coachOf",
+   "stu",
+   "attApi",
+   "hkAdd",
+   "hkOf",
+   "corrOf",
+   "hkCalc",
+   "audit",
+   "corrClear",
+   "ibAdd",
+   "agrAcc",
+   "catGet",
+   "dlg",
+   "agrAccept",
+   "centerLabel",
+   "opRender",
+   "authRender",
+   "pubRender",
+   "memberRender",
+   "planPage"
+  ]
+ },
+ {
+  "i": 13,
+  "line": 4125,
+  "len": 47612,
+  "outerNames": [
+   "MN",
+   "SHARED",
+   "WL",
+   "status",
+   "sel",
+   "mmss",
+   "swap",
+   "started",
+   "ic",
+   "dirty",
+   "toast",
+   "openSheet",
+   "closeSheet",
+   "cur"
+  ],
+  "writes": [
+   "icsOf",
+   "lrFromAdmin",
+   "memberRender"
+  ],
+  "reads": [
+   "stu",
+   "cal",
+   "calEff",
+   "frozen",
+   "pendingDocs",
+   "coachOf",
+   "docsOf",
+   "renamers",
+   "audit",
+   "ibAdd",
+   "refreshMembers",
+   "sd",
+   "lrFromMember",
+   "sdWin",
+   "docAccept",
+   "lrMemberAct",
+   "roleTo"
+  ]
+ },
+ {
+  "i": 14,
+  "line": 4496,
+  "len": 10972,
+  "outerNames": [
+   "MN",
+   "SHARED",
+   "fil",
+   "swap"
+  ],
+  "writes": [
+   "pubRender"
+  ],
+  "reads": [
+   "pubCfg",
+   "cal",
+   "coachFull",
+   "coachOf",
+   "ev",
+   "appAdd",
+   "roleTo"
+  ]
+ },
+ {
+  "i": 15,
+  "line": 4601,
+  "len": 31052,
+  "outerNames": [
+   "cur",
+   "SHARED",
+   "step",
+   "stu",
+   "toast",
+   "swap",
+   "P"
+  ],
+  "writes": [
+   "rpPeriod"
+  ],
+  "reads": [
+   "finEvRows",
+   "hkReport",
+   "stu",
+   "crmStats",
+   "planHas",
+   "audit",
+   "memLimit",
+   "memActive",
+   "memberAdd",
+   "hist"
+  ]
+ },
+ {
+  "i": 16,
+  "line": 4820,
+  "len": 25201,
+  "outerNames": [
+   "SHARED",
+   "toast",
+   "swap"
+  ],
+  "writes": [
+   "renamers",
+   "secAll",
+   "authRender"
+  ],
+  "reads": [
+   "setupAdd",
+   "audit",
+   "roleTo",
+   "stu"
+  ]
+ },
+ {
+  "i": 17,
+  "line": 5008,
+  "len": 16392,
+  "outerNames": [
+   "DAY",
+   "SHARED",
+   "swap",
+   "fmt",
+   "toast"
+  ],
+  "writes": [
+   "audit",
+   "tl",
+   "opsAttn"
+  ],
+  "reads": [
+   "histAll",
+   "secAll"
+  ]
+ },
+ {
+  "i": 18,
+  "line": 5120,
+  "len": 12085,
+  "outerNames": [
+   "ic",
+   "titles",
+   "SHARED",
+   "swap",
+   "toast"
+  ],
+  "writes": [
+   "simLoad",
+   "next409",
+   "onConf",
+   "conflict"
+  ],
+  "reads": [
+   "lockText",
+   "lockDlg",
+   "memGhost",
+   "planGhost",
+   "memLimit",
+   "stu",
+   "memActive",
+   "roleTo",
+   "refreshMembers"
+  ]
+ },
+ {
+  "i": 19,
+  "line": 5182,
+  "len": 6305,
+  "outerNames": [
+   "groups",
+   "SHARED",
+   "toast",
+   "swap"
+  ],
+  "writes": [],
+  "reads": [
+   "planPage",
+   "stu",
+   "selectMember"
+  ]
+ },
+ {
+  "i": 20,
+  "line": 5235,
+  "len": 8626,
+  "outerNames": [
+   "sel",
+   "toast",
+   "swap"
+  ],
+  "writes": [],
+  "reads": []
+ },
+ {
+  "i": 21,
+  "line": 5301,
+  "len": 8256,
+  "outerNames": [
+   "fil",
+   "cur",
+   "base",
+   "SHARED",
+   "emptyRow",
+   "sheet",
+   "opener",
+   "sync",
+   "toast",
+   "swap"
+  ],
+  "writes": [
+   "sd",
+   "sdRefresh"
+  ],
+  "reads": [
+   "sdSync",
+   "calAll",
+   "coachOf",
+   "planKeep",
+   "sdCls",
+   "sdSetup"
+  ]
+ },
+ {
+  "i": 22,
+  "line": 5393,
+  "len": 32135,
+  "outerNames": [
+   "SHARED",
+   "swap",
+   "dirty",
+   "toast",
+   "refresh"
+  ],
+  "writes": [
+   "roomsRender",
+   "coachFull",
+   "sdTeaches",
+   "sdWin",
+   "sdLeave",
+   "sdIssue",
+   "sdSync",
+   "sdCls",
+   "sdSetup"
+  ],
+  "reads": [
+   "sd",
+   "cal",
+   "planHas",
+   "calAll",
+   "planKeep",
+   "calCoaches"
+  ]
+ },
+ {
+  "i": 23,
+  "line": 5730,
+  "len": 43553,
+  "outerNames": [
+   "SHARED",
+   "cur",
+   "kpi",
+   "emptyRow",
+   "swap",
+   "toast",
+   "dsc",
+   "dlg"
+  ],
+  "writes": [
+   "renamers",
+   "ev"
+  ],
+  "reads": [
+   "coachFull",
+   "audit",
+   "finEvent",
+   "evDocState",
+   "cal",
+   "stu"
+  ]
+ },
+ {
+  "i": 24,
+  "line": 6045,
+  "len": 26789,
+  "outerNames": [
+   "SHARED",
+   "base",
+   "kpi",
+   "sheet",
+   "opener",
+   "mode",
+   "cur",
+   "toast",
+   "sh2",
+   "swap"
+  ],
+  "writes": [
+   "hkSync",
+   "hkReport",
+   "hkClose",
+   "hkRefresh",
+   "hkOf",
+   "hkCalc",
+   "hkAdd"
+  ],
+  "reads": [
+   "sd",
+   "cal",
+   "coachOf",
+   "ev",
+   "coachFull",
+   "audit",
+   "calAll",
+   "agrAcc",
+   "planHas"
+  ]
+ },
+ {
+  "i": 25,
+  "line": 6268,
+  "len": 19735,
+  "outerNames": [
+   "SHARED",
+   "fil",
+   "cur",
+   "mode",
+   "swap",
+   "sheet",
+   "opener",
+   "sync",
+   "toast"
+  ],
+  "writes": [
+   "renamers",
+   "docsOf",
+   "docAccept",
+   "pendingDocs",
+   "agrAcc",
+   "agrAccept",
+   "catGet",
+   "evDocState"
+  ],
+  "reads": [
+   "audit",
+   "dlg"
+  ]
+ },
+ {
+  "i": 26,
+  "line": 6473,
+  "len": 13287,
+  "outerNames": [
+   "SHARED",
+   "fil",
+   "cur",
+   "step",
+   "opener",
+   "swap",
+   "sheet",
+   "toast"
+  ],
+  "writes": [
+   "renamers",
+   "lrFromMember",
+   "lrMemberAct",
+   "requestCount"
+  ],
+  "reads": [
+   "pendingDocs",
+   "lrFromAdmin"
+  ]
+ },
+ {
+  "i": 27,
+  "line": 6593,
+  "len": 80326,
+  "outerNames": [
+   "stu",
+   "SHARED",
+   "swap",
+   "emptyRow",
+   "toast",
+   "TL",
+   "select",
+   "sheet",
+   "sel",
+   "closed",
+   "dirty",
+   "mode"
+  ],
+  "writes": [
+   "crmStats",
+   "accSet",
+   "appAdd",
+   "taskAdd"
+  ],
+  "reads": [
+   "refreshMembers",
+   "finDebt",
+   "audit"
+  ]
+ },
+ {
+  "i": 28,
+  "line": 7324,
+  "len": 3957,
+  "outerNames": [
+   "SHARED",
+   "toast"
+  ],
+  "writes": [
+   "calLinkRender"
+  ],
+  "reads": [
+   "cal",
+   "coachOf",
+   "audit",
+   "dlg"
+  ]
+ }
+]

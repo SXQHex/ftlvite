@@ -1,0 +1,51 @@
+<aside id="ld-sheet" class="sheet" role="dialog" aria-modal="true" aria-labelledby="ld-title" hidden>
+  <div class="sheet-h">
+    <div><h2 id="ld-title"></h2><p class="muted" id="ld-sub"></p></div>
+    <button type="button" class="btn ghost icon sm" id="ld-x" aria-label="Kapat"><i data-i="x"></i></button>
+  </div>
+  <div class="sheet-b">
+    <div id="ld-p-edit" style="display:grid;gap:16px">
+      <form id="ld-form" class="form-grid" novalidate>
+        <div class="field wide"><label class="label" for="ld-n">Ad soyad</label><input class="input" id="ld-n" autocomplete="off"></div>
+        <div class="field"><label class="label" for="ld-mail">E-posta</label><input class="input" id="ld-mail" type="email" autocomplete="off" placeholder="ad@ornek.test"></div>
+        <div class="field"><label class="label" for="ld-tel">Telefon</label><input class="input tnum" id="ld-tel" autocomplete="off" placeholder="+90 5xx xxx xx xx"></div>
+        <div class="field"><label class="label" for="ld-src">Kaynak</label><select class="select" id="ld-src"></select></div>
+        <div class="field"><label class="label" for="ld-int">İlgilendiği ders</label><select class="select" id="ld-int"></select></div>
+        <div class="field wide"><label class="label" for="ld-st">Aşama<span class="hint">Deneme ve üyelik aşamaları kendi akışıyla ilerler</span></label><select class="select" id="ld-st"></select></div>
+        <div class="field wide" id="ld-trial-w" hidden><label class="label" for="ld-trial">Deneme dersi<span class="hint">Kontenjandan 1 yer ayrılır</span></label><select class="select" id="ld-trial"></select></div>
+        <div class="field wide"><label class="label" for="ld-next">Sonraki adım</label><input class="input" id="ld-next" autocomplete="off" placeholder="Örn. Programı WhatsApp ile gönder"></div>
+        <div class="field"><label class="label" for="ld-due">Ne zaman</label><input class="input tnum" id="ld-due" type="date" min="2026-11-04" max="2026-11-30"></div>
+        <div class="field wide"><label class="label" for="ld-note">Not<span class="hint">İsteğe bağlı</span></label><textarea class="input" id="ld-note" rows="2"></textarea></div>
+      </form>
+      <p class="note" id="ld-hint"><i data-i="lock"></i><span>Aday üye olunca bilgilerini kendisi yönetir. Davet e-postasıyla hesabı açılır.</span></p>
+      <p class="mg-warn" id="ld-err" hidden><i data-i="ban"></i><span></span></p>
+      <div id="ld-offer-w"><p class="sub">Deneme</p><ul class="aff" id="ld-offer"></ul><div id="ld-offer-a" style="display:flex;gap:8px;flex-wrap:wrap;margin-top:8px"></div></div>
+      <div id="ld-tk-w"><div style="display:flex;align-items:center"><p class="sub" style="margin-right:auto">Takipler</p><button type="button" class="btn outline sm" id="ld-tk-add"><i data-i="plus"></i>Takip ekle</button></div><ul class="aff" id="ld-tk"></ul></div>
+      <div id="ld-hist-w"><p class="sub">Geçmiş</p><ul class="aff" id="ld-hist"></ul></div>
+    </div>
+    <div id="ld-p-conv" hidden style="display:grid;gap:16px">
+      <div class="field" id="ld-cmail-w"><label class="label" for="ld-cmail">Davet gidecek e-posta</label><input class="input" id="ld-cmail" type="email" autocomplete="off" placeholder="ad@ornek.test"></div>
+      <div><p class="sub">Daveti gönderince</p><ul class="aff" id="ld-conv-l"></ul></div>
+    </div>
+    <div id="ld-p-lose" hidden style="display:grid;gap:16px">
+      <div class="field"><label class="label" for="ld-why">Kayıp nedeni<span class="hint">Zorunlu</span></label><select class="select" id="ld-why"></select></div>
+      <div class="field"><label class="label" for="ld-lnote">Not<span class="hint">İsteğe bağlı</span></label><textarea class="input" id="ld-lnote" rows="2"></textarea></div>
+      <p class="note">Kapanan aday listede kalır. Daha sonra yeniden açabilirsin.</p>
+    </div>
+    <div id="ld-p-offer" hidden style="display:grid;gap:16px">
+      <div class="field"><label class="label" for="ld-of-s">Deneme dersi</label><select class="select" id="ld-of-s"></select></div>
+      <div class="form-grid">
+        <div class="field"><label class="label" for="ld-of-v">Teklif geçerliliği</label><select class="select" id="ld-of-v"><option value="3">3 gün</option><option value="7">7 gün</option></select></div>
+        <div class="field"><label class="label" for="ld-of-d">Paket indirimi<span class="hint">Kontrollü</span></label><select class="select" id="ld-of-d"><option value="0">Yok</option><option value="100">İlk pakette ₺100</option><option value="200">İlk pakette ₺200</option></select></div>
+        <div class="field wide" id="ld-of-w-w" hidden><label class="label" for="ld-of-w">İndirim gerekçesi<span class="hint">Zorunlu</span></label><input class="input" id="ld-of-w" autocomplete="off" placeholder="Örn. Arkadaşıyla birlikte gelecek"></div>
+      </div>
+      <div><p class="sub">Teklifi gönderince</p><ul class="aff" id="ld-of-eff"></ul></div>
+      <p class="mg-warn" id="ld-of-err" hidden><i data-i="ban"></i><span></span></p>
+    </div>
+    <div id="ld-p-conf" hidden style="display:grid;gap:16px">
+      <div><p class="sub">Aday teklifi kabul etti</p><ul class="aff" id="ld-cf-o"></ul></div>
+      <div><p class="sub">Kaydı onaylayınca</p><ul class="aff" id="ld-cf-eff"></ul></div>
+    </div>
+  </div>
+  <div class="sheet-f" id="ld-foot"></div>
+</aside>

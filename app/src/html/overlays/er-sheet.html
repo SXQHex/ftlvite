@@ -1,0 +1,20 @@
+<aside id="er-sheet" class="sheet" role="dialog" aria-modal="true" aria-labelledby="er-title" hidden>
+  <div class="sheet-h">
+    <div><h2 id="er-title">Katılımcı ekle</h2><p class="muted" id="er-sub"></p></div>
+    <button type="button" class="btn ghost icon sm" id="er-x" aria-label="Kapat"><i data-i="x"></i></button>
+  </div>
+  <div class="sheet-b" style="display:grid;gap:16px;align-content:start">
+    <p class="status tnum" id="er-step"></p>
+    <div id="er-p1"><fieldset class="scope" id="er-list"></fieldset><div id="er-eff" hidden style="margin-top:16px"><p class="sub">Önizleme</p><ul class="aff"></ul></div></div>
+    <div id="er-p2" hidden style="display:grid;gap:16px">
+      <div><p class="sub">Ödeme kalemleri</p><ul class="aff" id="er-items"></ul></div>
+      <div class="field"><span class="label">Tahsilat</span><div class="seg" role="group" aria-label="Tahsilat" id="er-how"><button type="button" data-v="paid" aria-pressed="true">Şimdi tahsil edildi</button><button type="button" data-v="due" aria-pressed="false">Sonra tahsil edilecek</button></div><span class="hint" id="er-how-h"></span></div>
+      <div class="field" id="er-m-w"><span class="label">Yöntem</span><div class="seg" role="group" aria-label="Yöntem" id="er-m"><button type="button" data-v="Havale" aria-pressed="true">Havale</button><button type="button" data-v="Nakit" aria-pressed="false">Nakit</button></div></div>
+    </div>
+    <div id="er-p3" hidden style="display:grid;gap:16px">
+      <div><p class="sub">Kesin kayıt özeti</p><ul class="aff" id="er-sum"></ul></div>
+      <label class="opt"><input type="checkbox" id="er-conf"><span><b>Kaydı onaylıyorum</b><small>Onaydan sonra kontenjan ayrılır. İptal için gerekçeli kayıt iptali gerekir.</small></span></label>
+    </div>
+  </div>
+  <div class="sheet-f"><button type="button" class="btn outline" id="er-back">Vazgeç</button><button type="button" class="btn" id="er-next" disabled>Devam</button></div>
+</aside>

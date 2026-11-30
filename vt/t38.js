@@ -1,0 +1,13 @@
+const {chromium}=require('playwright');const fs=require('fs');
+(async()=>{const s=fs.readFileSync('ftksaas-tasarim.html','utf8');
+fs.writeFileSync('test2.html','<!doctype html><html lang="tr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"></head><body>'+s.replace('var SHARED = {};','var SHARED = {}; window.__SH = SHARED;')+'</body></html>');
+const b=await chromium.launch();const errs=[];
+const p=await (await b.newContext({viewport:{width:1280,height:900}})).newPage();p.on('pageerror',e=>errs.push('PE '+e.message+' '+(e.stack||'').split('\n')[1]));p.on('console',m=>{if(m.type()==='error'&&!/font|ERR_|net::/i.test(m.text()))errs.push(m.text())});await p.route(/fonts\./,r=>r.abort());await p.goto('file://'+process.cwd()+'/test2.html');
+const go=async h=>{await p.evaluate(x=>location.hash=x,h);await p.waitForTimeout(250)};
+await go('#finans');
+const row=p.locator('#fn-body tr:has([data-void]):has-text("Kart")').first();const who=(await row.innerText()).replace(/\n/g,' ').slice(0,70);console.log('row',who);
+await row.locator('[data-void]').click();await p.fill('#fn-why','Yanlış kayıt');await p.click('#fn-dlg-ok');await p.waitForTimeout(200);
+const nm=who.match(/(Cem Demir|Selin Aksoy|Burak Kaya|Merve Tan|Derya Sönmez|Ece Mutlu|Kerem Zorlu|Nehir Gür|Tolga Yıldız|Emre Vural)/)[1];
+const r=await p.evaluate((n)=>{const m=window.__SH.stu().filter(x=>x.n===n)[0];return {debt:m.debt,pay:m.pay[0]}},nm);console.log('member',nm,JSON.stringify(r));
+await p.evaluate(()=>window.__SH.finDebt('Selin Aksoy',400,'test'));await go('#finans');console.log('finDebt rows',await p.locator('#fn-body tr:has-text("Selin Aksoy"):has-text("Borç artırıldı")').count());
+await b.close();console.log('ERR',errs)})();

@@ -1,0 +1,61 @@
+<section class="view" data-view="finans" hidden>
+        <div class="page-head">
+          <div>
+            <h1>Finans</h1>
+            <p>Üyelere yapılan satışlar, alınan tahsilatlar ve açık borçlar.</p>
+          </div>
+          <div class="page-actions"><button type="button" class="btn" id="fn-add"><i data-i="card"></i>Tahsilat al</button></div>
+        </div>
+        <div class="kpis" id="fn-kpi"></div>
+        <div class="card">
+          <div class="card-h" style="padding-bottom:12px;border-bottom:1px solid var(--border)">
+            <div class="tabs" role="tablist" aria-label="Finans bölümleri">
+              <button type="button" role="tab" data-ftab="hareket" aria-selected="true">Hareketler</button>
+              <button type="button" role="tab" data-ftab="borc" aria-selected="false">Açık borçlar<span class="pill-n tnum" id="fn-pill">0</span></button>
+              <button type="button" role="tab" data-ftab="alacak" aria-selected="false">Alacaklar<span class="pill-n tnum" id="fn-apill">0</span></button>
+            </div>
+          </div>
+          <div data-fpanel="hareket">
+            <div class="toolbar">
+              <div class="searchbox"><i data-i="search"></i><input class="input" id="fn-search" placeholder="Üye ara" aria-label="Üye ara"></div>
+              <div class="seg" role="group" aria-label="İşlem türü" id="fn-filter">
+                <button type="button" data-f="all" aria-pressed="true">Tümü</button>
+                <button type="button" data-f="s" aria-pressed="false">Satış</button>
+                <button type="button" data-f="t" aria-pressed="false">Tahsilat</button>
+                <button type="button" data-f="o" aria-pressed="false">İade ve düzeltme</button>
+              </div>
+              <select class="select" id="fn-method" aria-label="Yöntem" style="width:9rem;height:32px">
+                <option value="">Tüm yöntemler</option><option>Nakit</option><option>Kart</option><option>Havale</option>
+              </select>
+            </div>
+            <div class="table-wrap" style="padding:0 20px 4px">
+              <table class="list static">
+                <thead><tr><th>Tarih</th><th>Üye</th><th>İşlem</th><th>Yöntem / kalem</th><th class="r">Tutar</th><th></th></tr></thead>
+                <tbody id="fn-body"></tbody>
+              </table>
+            </div>
+            <div class="card-f">
+              <span class="status tnum" id="fn-count"></span>
+              <span class="status">Kayıtlar silinmez, yalnızca gerekçeyle iptal edilir.</span>
+            </div>
+          </div>
+          <div data-fpanel="borc" hidden>
+            <div class="table-wrap" style="padding:8px 20px 4px">
+              <table class="list static">
+                <thead><tr><th>Üye</th><th>Son satış</th><th class="r">Açık borç</th><th></th></tr></thead>
+                <tbody id="fn-debt"></tbody>
+              </table>
+            </div>
+            <div class="card-f"><span class="status tnum" id="fn-dsum"></span></div>
+          </div>
+          <div data-fpanel="alacak" hidden>
+            <div class="table-wrap" style="padding:8px 20px 4px">
+              <table class="list static">
+                <thead><tr><th>Üye</th><th class="r">Alacak</th><th>Açık borç</th><th></th></tr></thead>
+                <tbody id="fn-cred"></tbody>
+              </table>
+            </div>
+            <div class="card-f"><span class="status tnum" id="fn-csum"></span><span class="status">Alacak, üyeye iade edilecek ya da borcuna mahsup edilecek tutardır.</span></div>
+          </div>
+        </div>
+      </section>

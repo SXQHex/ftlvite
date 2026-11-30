@@ -1,0 +1,46 @@
+<section class="view" data-view="merkezler" hidden>
+        <div class="page-head">
+          <div>
+            <h1>Merkezler</h1>
+            <p>Organizasyonun merkezleri, yöneticileri, politika mirası ve disiplinleri. Bir merkezin operasyon ve finans yetkisi diğerine geçmez.</p>
+          </div>
+          <div class="page-actions"><button type="button" class="btn" id="mc-add"><i data-i="plus"></i><span>Merkez ekle</span></button></div>
+        </div>
+        <div class="tabs" id="mc-tabs" role="tablist" aria-label="Merkez bölümleri" style="max-width:100%;overflow-x:auto;margin-bottom:16px">
+          <button type="button" role="tab" data-mct="list" aria-selected="true">Merkezler<span class="pill-n tnum" id="mc-n"></span></button>
+          <button type="button" role="tab" data-mct="mgr" aria-selected="false">Yöneticiler</button>
+          <button type="button" role="tab" data-mct="pol" aria-selected="false">Politikalar</button>
+          <button type="button" role="tab" data-mct="dis" aria-selected="false">Disiplinler</button>
+          <button type="button" role="tab" data-mct="ppl" aria-selected="false">Kişiler</button>
+          <button type="button" role="tab" data-mct="app" aria-selected="false">Başvurular<span class="pill-n tnum" id="mc-n-app"></span></button>
+          <button type="button" role="tab" data-mct="set" aria-selected="false">Hesaplaşma</button>
+          <button type="button" role="tab" data-mct="rep" aria-selected="false">Birleşik rapor</button>
+        </div>
+        <div data-mcp="list">
+          <div class="card">
+            <div class="toolbar"><div style="margin-right:auto"><h2>Merkezler</h2><p class="muted" style="font-size:13px" id="mc-count"></p></div></div>
+            <div class="table-wrap" style="padding:0 20px 4px"><table class="list" style="min-width:44rem"><thead><tr><th>Merkez</th><th>Konum</th><th>Merkez yöneticisi</th><th class="r">Aktif üye</th><th class="r">Salon</th><th>Durum</th></tr></thead><tbody id="mc-body"></tbody></table></div>
+            <div class="card-f"><span class="status">Satıra tıklayarak düzenle. İşletme planında en fazla 5 merkez vardır, özel limit yoktur.</span></div>
+          </div>
+        </div>
+        <div data-mcp="mgr" hidden><div id="mc-mgr" style="display:grid;gap:16px;grid-template-columns:minmax(0,1fr)"></div></div>
+        <div data-mcp="pol" hidden><div id="mc-pol" style="display:grid;gap:16px;grid-template-columns:minmax(0,1fr)"></div></div>
+        <div data-mcp="dis" hidden><div id="mc-dis" style="display:grid;gap:16px;grid-template-columns:minmax(0,1fr)"></div></div>
+        <div data-mcp="ppl" hidden><div id="mc-ppl" style="display:grid;gap:16px;grid-template-columns:minmax(0,1fr)"></div></div>
+        <div data-mcp="app" hidden><div id="mc-app" style="display:grid;gap:16px;grid-template-columns:minmax(0,1fr)"></div></div>
+        <div data-mcp="set" hidden><div id="mc-set" style="display:grid;gap:16px;grid-template-columns:minmax(0,1fr)"></div></div>
+        <div data-mcp="rep" hidden><div id="mc-rep" style="display:grid;gap:16px;grid-template-columns:minmax(0,1fr)"></div></div>
+        <div id="mc-scrim" class="sheet-scrim" hidden></div>
+        <aside id="mc-sheet" class="sheet" role="dialog" aria-modal="true" aria-labelledby="mc-title" hidden>
+          <div class="sheet-h"><div><h2 id="mc-title"></h2><p class="muted" id="mc-sub"></p></div><button type="button" class="btn ghost icon sm" id="mc-x" aria-label="Kapat"><i data-i="x"></i></button></div>
+          <form class="sheet-b" id="mc-form" novalidate style="display:grid;gap:16px;align-content:start">
+            <div class="field"><label class="label" for="mc-n2">Merkez adı</label><input class="input" id="mc-n2" autocomplete="off"></div>
+            <div class="field"><label class="label" for="mc-loc">Konum<span class="hint">İlçe, şehir</span></label><input class="input" id="mc-loc" autocomplete="off"></div>
+            <div class="field"><label class="label" for="mc-tel">Telefon</label><input class="input tnum" id="mc-tel" inputmode="tel" autocomplete="off"></div>
+            <div class="field"><label class="label" for="mc-mgr2">İlk merkez yöneticisi<span class="hint">Ekip'ten seç</span></label><select class="select" id="mc-mgr2"></select></div>
+            <div class="opt-row"><div><p class="t"><label for="mc-on">Merkez aktif</label></p><p class="d">Pasif merkezde yeni rezervasyon ve satış yapılamaz. Geçmiş, hak ve borç korunur.</p></div><input type="checkbox" class="switch" id="mc-on" role="switch" checked></div>
+            <p class="mg-warn" id="mc-err" hidden><i data-i="ban"></i><span></span></p>
+          </form>
+          <div class="sheet-f"><button type="button" class="btn outline" id="mc-cancel">Vazgeç</button><button type="button" class="btn" id="mc-save" disabled>Kaydet</button></div>
+        </aside>
+      </section>

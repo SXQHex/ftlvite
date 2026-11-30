@@ -1,0 +1,15 @@
+<aside id="ap-sheet" class="sheet" role="dialog" aria-modal="true" aria-labelledby="ap-title" hidden>
+  <div class="sheet-h">
+    <div><h2 id="ap-title">Katılımcı ekle</h2><p class="muted">Arjantin tango teknik, Çar 14:30. Rezervasyonu sen oluşturursun.</p></div>
+    <button type="button" class="btn ghost icon sm" id="ap-x" aria-label="Kapat"><i data-i="x"></i></button>
+  </div>
+  <form class="sheet-b" id="ap-form" novalidate>
+    <fieldset class="scope" id="ap-list"></fieldset>
+    <div id="ap-eff" hidden><p class="sub">Etki</p><ul class="aff"></ul></div>
+    <div id="ap-ov" hidden style="display:grid;gap:12px">
+      <label class="opt"><input type="checkbox" id="ap-ovc"><span><b>Kontenjanı aşarak ekle</b><small>Yalnızca yönetici yetkisiyle. Üyeler bu yolu göremez.</small></span></label>
+      <div class="field"><label class="label" for="ap-why">Gerekçe<span class="hint">Zorunlu</span></label><textarea class="input" id="ap-why" rows="2" placeholder="Örn. Eğitmen onayladı"></textarea></div>
+    </div>
+  </form>
+  <div class="sheet-f"><button type="button" class="btn outline" id="ap-cancel">Vazgeç</button><button type="button" class="btn" id="ap-ok" disabled>Rezervasyon oluştur</button></div>
+</aside>

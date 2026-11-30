@@ -1,0 +1,24 @@
+const fs=require('fs'),es=require('eslint-scope'),espree=require('espree');
+const A='/home/claude/ftk-vite/app/src/modules';
+fs.rmSync(A,{recursive:true,force:true});fs.mkdirSync(A,{recursive:true});
+const src=fs.readFileSync('src_all.js','utf8'),plan=JSON.parse(fs.readFileSync('plan.json','utf8'));
+const ast=espree.parse(src,{ecmaVersion:2022,range:true});
+const fnode=ast.body[0].expression.callee;
+const sm=es.analyze(ast,{ecmaVersion:2022});
+const outer=sm.scopes.find(s=>s.type==='function'&&s.block===fnode);
+const slug=t=>t.toLowerCase().replace(/ı/g,'i').replace(/ğ/g,'g').replace(/ü/g,'u').replace(/ş/g,'s').replace(/ö/g,'o').replace(/ç/g,'c').replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'').slice(0,34);
+const used=plan.groups.map(()=>new Set()),writes=[];
+const gOf=p=>plan.groups.findIndex(g=>p>=g.start&&p<g.end);
+(function visit(sc){for(const r of sc.references){const v=r.resolved;if(!v||v.scope!==outer)continue;
+  const g=gOf(r.identifier.range[0]);if(g>=0){used[g].add(v.name);if(r.isWrite())writes.push(v.name+'@g'+g)}}
+  sc.childScopes.forEach(visit)})(outer);
+console.log('writes from groups to core vars:',writes.length?writes.join(' '):'none');
+const exp=[...new Set(used.flatMap(s=>[...s]))].sort();
+const prelude=src.slice(0,src.indexOf('(function () {'));
+let core=prelude+'/* çekirdek: kabuk, gezinme, Seans, Üyeler, Profil, İşlem çekmecesi. Ortak değişkenler burada. */\n'+src.slice(plan.bodyStart,plan.coreEnd)+'\n\nexport { '+exp.join(', ')+' };\n';
+fs.writeFileSync(A+'/core.js',core);
+const names=['core'];
+plan.groups.forEach((g,i)=>{const n=String(i+1).padStart(2,'0')+'-'+slug(g.title);const u=[...used[i]].sort();
+  fs.writeFileSync(`${A}/${n}.js`,(u.length?`import { ${u.join(', ')} } from './core.js';\n`:'')+src.slice(g.start,g.end)+'\n');names.push(n)});
+fs.writeFileSync('/home/claude/ftk-vite/app/src/main.js',names.map(n=>`import './modules/${n}.js';\n`).join(''));
+console.log('modules',names.length,'core bytes',core.length,'exports',exp.length,exp.join(' '));

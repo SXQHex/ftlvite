@@ -1,0 +1,87 @@
+<section class="view" data-view="studyo" hidden>
+        <div class="page-head">
+          <div>
+            <h1>Stüdyo</h1>
+            <p>Eğitmenler, ders türleri, salonlar ve kapanışlar. Stüdyo bilgileri <a href="#ayarlar" style="text-decoration:underline;text-underline-offset:2px">Ayarlar</a> sayfasındadır.</p>
+          </div>
+          <div class="page-actions"><button type="button" class="btn" id="sd-add"><i data-i="userplus"></i>Eğitmen ekle</button></div>
+        </div>
+        <div class="card" id="sd-setup" style="margin-bottom:16px">
+          <div class="card-h" style="display:flex;align-items:center;gap:12px;flex-wrap:wrap"><div style="margin-right:auto"><h2 id="su-t">Kurulum</h2><p id="su-s"></p></div><span class="status tnum" id="su-n"></span><button type="button" class="btn ghost sm" id="su-hide" hidden>Gizle</button></div>
+          <div class="card-c"><div class="rp-bar-t" aria-hidden="true"><i id="su-bar" style="width:0"></i></div><ul class="su-list" id="su-list"></ul></div>
+        </div>
+        <div style="margin-bottom:16px;max-width:100%;overflow-x:auto"><div class="tabs" role="tablist" aria-label="Stüdyo bölümleri" id="sd-tabs">
+          <button type="button" role="tab" data-sdtab="ins" aria-selected="true">Eğitmenler</button>
+          <button type="button" role="tab" data-sdtab="cls" aria-selected="false">Dersler ve salonlar</button>
+          <button type="button" role="tab" data-sdtab="av" aria-selected="false">Uygunluk</button>
+          <button type="button" role="tab" data-sdtab="cl" aria-selected="false">Kapanışlar</button>
+          <button type="button" role="tab" data-sdtab="ag" aria-selected="false">Anlaşmalar</button>
+        </div></div>
+        <div data-sdpanel="ins">
+        <div class="card" style="margin-bottom:16px">
+          <div class="toolbar">
+            <h2 style="margin-right:auto">Eğitmenler</h2>
+            <div class="seg" role="group" aria-label="Durum" id="sd-filter">
+              <button type="button" data-f="all" aria-pressed="true">Tümü</button>
+              <button type="button" data-f="on" aria-pressed="false">Aktif</button>
+              <button type="button" data-f="off" aria-pressed="false">Pasif</button>
+            </div>
+          </div>
+          <div class="table-wrap" style="padding:0 20px 4px">
+            <table class="list">
+              <thead><tr><th>Eğitmen</th><th>Dersler</th><th class="r">Haftalık seans</th><th>Durum</th></tr></thead>
+              <tbody id="sd-body"></tbody>
+            </table>
+          </div>
+          <div class="card-f"><span class="status tnum" id="sd-count"></span><span class="status">Satıra tıklayarak düzenle.</span></div>
+        </div>
+        </div>
+        <div data-sdpanel="cls" hidden>
+          <div class="card" style="margin-bottom:16px">
+            <div class="toolbar"><div style="margin-right:auto"><h2>Ders türleri</h2><p class="muted" style="font-size:13px">Programdaki seanslar bu türlerden oluşur.</p></div><button type="button" class="btn outline sm" id="ty-add"><i data-i="plus"></i>Ders türü ekle</button></div>
+            <div class="table-wrap" style="padding:0 20px 4px"><table class="list">
+              <thead><tr><th>Ders</th><th>Süre</th><th class="r">Kontenjan</th><th>Salon</th><th>Eğitmen</th><th class="r">Haftalık seans</th><th>Durum</th></tr></thead>
+              <tbody id="sd-types"></tbody></table></div>
+            <div class="card-f"><span class="status">Satıra tıklayarak düzenle.</span></div>
+          </div>
+          <div class="card" style="margin-bottom:16px">
+            <div class="toolbar"><div style="margin-right:auto"><h2>Salonlar</h2><p class="muted" style="font-size:13px" id="rm-plan"></p></div><button type="button" class="btn outline sm" id="rm-add"><i data-i="plus"></i>Salon ekle</button></div>
+            <div class="table-wrap" style="padding:0 20px 4px"><table class="list">
+              <thead><tr><th>Salon</th><th>Kullanım</th><th class="r">Kontenjan</th><th>Dersler</th><th>Durum</th></tr></thead>
+              <tbody id="rm-body"></tbody></table></div>
+          </div>
+          <div class="card">
+            <div class="card-h"><h2>Ders ve salon uyumu</h2><p>Bir ders yalnız işaretli salonlarda açılabilir. Kontenjanı sığmayan salon kapalıdır.</p></div>
+            <div class="card-c table-wrap"><table class="list static mx" id="mx"></table></div>
+            <div class="card-f"><span class="status" id="mx-s">Değişiklik yok</span><span style="display:flex;gap:8px"><button type="button" class="btn outline sm" id="mx-undo" disabled>Geri al</button><button type="button" class="btn sm" id="mx-save" disabled>Kaydet</button></span></div>
+          </div>
+        </div>
+        <div data-sdpanel="av" hidden>
+          <div class="card">
+            <div class="toolbar"><div style="margin-right:auto"><h2>Haftalık uygunluk</h2><p class="muted" style="font-size:13px">Eğitmen yalnız bu saatlerde seansa atanabilir.</p></div>
+              <div class="field" style="min-width:12rem"><label class="label sr" for="av-who">Eğitmen</label><select class="select" id="av-who"></select></div></div>
+            <div class="card-c"><p class="mg-warn" id="av-off" hidden><i data-i="ban"></i><span>Pasif eğitmenin uygunluğu düzenlenemez.</span></p><div id="av-days" class="av-days"></div>
+              <div class="av-tools"><button type="button" class="btn ghost sm" id="av-copy">Pazartesiyi hafta içine uygula</button></div>
+              <div><p class="sub">Programa etkisi</p><ul class="aff" id="av-eff"></ul></div></div>
+            <div class="card-f"><span class="status" id="av-s">Değişiklik yok</span><span style="display:flex;gap:8px"><button type="button" class="btn outline sm" id="av-undo" disabled>Geri al</button><button type="button" class="btn sm" id="av-save" disabled>Kaydet</button></span></div>
+          </div>
+        </div>
+        <div data-sdpanel="ag" hidden>
+          <div class="card">
+            <div class="card-h"><h2>Eğitmen anlaşmaları</h2><p>Ücret modeli sürümlüdür. Yeni sürüm yalnızca yürürlük tarihinden sonra kapanan seansları etkiler. Ödemeler <a href="#hakedis" style="text-decoration:underline;text-underline-offset:2px">Hakediş</a> sayfasındadır.</p></div>
+            <div class="table-wrap" style="padding:0 20px 4px"><table class="list">
+              <thead><tr><th>Eğitmen</th><th>Model</th><th>Ücret</th><th>Yürürlük</th><th>Sürüm</th><th class="r">Haftalık tahmin</th></tr></thead>
+              <tbody id="ag-body"></tbody></table></div>
+            <div class="card-f"><span class="status">Satıra tıklayarak yeni sürüm hazırla.</span></div>
+          </div>
+        </div>
+        <div data-sdpanel="cl" hidden>
+          <div class="card">
+            <div class="toolbar"><div style="margin-right:auto"><h2>Kapanışlar ve izinler</h2><p class="muted" style="font-size:13px">Stüdyo, salon ya da eğitmen için tarih aralığı kapat.</p></div><button type="button" class="btn sm" id="cl-add"><i data-i="plus"></i>Kapanış ekle</button></div>
+            <div class="table-wrap" style="padding:0 20px 4px"><table class="list">
+              <thead><tr><th>Dönem</th><th>Kapsam</th><th>Neden</th><th class="r">Etkilenen seans</th><th>Durum</th></tr></thead>
+              <tbody id="cl-body"></tbody></table></div>
+            <div class="card-f"><span class="status tnum" id="cl-count"></span><span class="status">Satıra tıklayarak ayrıntıyı aç.</span></div>
+          </div>
+        </div>
+      </section>

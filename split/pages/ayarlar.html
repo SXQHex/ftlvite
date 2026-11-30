@@ -1,0 +1,216 @@
+<section class="view" data-view="ayarlar" hidden>
+        <div class="page-head">
+          <div>
+            <h1>Ayarlar</h1>
+            <p>Stüdyonun bilgileri, rezervasyon kuralları, bildirimleri ve ekibi.</p>
+          </div>
+        </div>
+        <div class="two">
+          <div class="subnav" role="tablist" aria-label="Ayar bölümleri">
+            <button type="button" role="tab" data-stab="genel" aria-selected="true"><i data-i="building"></i>Genel</button>
+            <button type="button" role="tab" data-stab="kurallar" aria-selected="false"><i data-i="calendar"></i>Rezervasyon</button>
+            <button type="button" role="tab" data-stab="politika" aria-selected="false"><i data-i="shield"></i>Politikalar</button>
+            <button type="button" role="tab" data-stab="salonlar" aria-selected="false"><i data-i="layout"></i>Salonlar</button>
+            <button type="button" role="tab" data-stab="bildirim" aria-selected="false"><i data-i="bell"></i>Bildirimler</button>
+            <button type="button" role="tab" data-stab="sablon" aria-selected="false"><i data-i="mail"></i>Şablonlar</button>
+            <button type="button" role="tab" data-stab="yayin" aria-selected="false"><i data-i="monitor"></i>Yayın</button>
+            <button type="button" role="tab" data-stab="ekip" aria-selected="false"><i data-i="users"></i>Ekip</button>
+            <button type="button" role="tab" data-stab="plan" aria-selected="false"><i data-i="package"></i>Plan</button>
+            <button type="button" role="tab" data-stab="org" aria-selected="false"><i data-i="building"></i>Organizasyon</button>
+            <button type="button" role="tab" data-stab="gecmis" aria-selected="false"><i data-i="clock"></i>Geçmiş</button>
+          </div>
+          <div>
+            <div class="stack" data-spanel="genel">
+              <form id="ay-genel" class="card" novalidate>
+                <div class="card-h"><h2>Stüdyo bilgileri</h2><p>Üyelere gönderilen e-postalarda ve davetlerde görünür.</p></div>
+                <div class="card-c">
+                  <div class="form-grid">
+                    <div class="field span2"><label class="label" for="ay-ad">Stüdyo adı</label><input class="input" id="ay-ad" value="Örnek Dans Stüdyosu"></div>
+                    <div class="field"><label class="label" for="ay-sube">Şube</label><input class="input" id="ay-sube" value="Merkez şube"></div>
+                    <div class="field"><label class="label" for="ay-tel">Telefon</label><input class="input tnum" id="ay-tel" value="+90 212 000 00 00" inputmode="tel"></div>
+                    <div class="field span2"><label class="label" for="ay-posta">İletişim e-postası</label><input class="input" id="ay-posta" type="email" value="merhaba@ornek.test"></div>
+                    <div class="field wide"><label class="label" for="ay-adres">Adres</label><input class="input" id="ay-adres" value="Örnek Mah. Dans Sok. No: 4, Kadıköy, İstanbul"></div>
+                    <div class="field"><label class="label" for="ay-tz">Saat dilimi<span class="hint">Değiştirilemez</span></label><input class="input" id="ay-tz" value="Europe/Istanbul" readonly></div>
+                  </div>
+                  <p class="note"><i data-i="lock"></i>Ders saatleri bu saat diliminde gösterilir ve hesaplanır.</p>
+                </div>
+                <div class="card-f"><span class="status" data-st aria-live="polite">Tüm değişiklikler kaydedildi</span><div style="display:flex;gap:8px"><button type="button" class="btn outline" data-cancel>Vazgeç</button><button type="submit" class="btn" data-save>Değişiklikleri kaydet</button></div></div>
+              </form>
+
+              <form id="ay-marka" class="card" novalidate>
+                <div class="card-h"><h2>Marka</h2><p>Üye sayfası, herkese açık sayfa ve e-postalarda görünür. Yönetim arayüzünün rengi değişmez.</p></div>
+                <div class="card-c" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(15rem,1fr));gap:20px;align-items:start">
+                  <div style="display:grid;gap:16px">
+                    <div class="field"><span class="label" id="ay-mk-cl">Vurgu rengi</span><div id="ay-mk-sw" role="radiogroup" aria-labelledby="ay-mk-cl" style="display:flex;gap:8px;flex-wrap:wrap"></div><input type="hidden" id="ay-mk-col" value="Grafit"><span class="hint" id="ay-mk-ch"></span></div>
+                    <div class="field"><span class="label">Logo<span class="hint">PNG, SVG veya WebP, en fazla 1 MB, kare önerilir</span></span>
+                      <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap"><label class="btn outline sm" for="ay-mk-file" style="cursor:pointer">Logo yükle</label><input type="file" id="ay-mk-file" accept="image/png,image/svg+xml,image/webp" class="sr-only" readonly><button type="button" class="btn ghost sm" id="ay-mk-lx" hidden>Kaldır</button><span class="muted" id="ay-mk-fn" style="font-size:13px"></span></div>
+                      <input type="hidden" id="ay-mk-ln" value=""></div>
+                    <p class="mg-warn" id="ay-mk-err" hidden><i data-i="ban"></i><span></span></p>
+                  </div>
+                  <div><p class="sub" style="margin-top:0">Önizleme</p><div id="ay-mk-pv"></div></div>
+                </div>
+                <div class="card-f"><span class="status" data-st aria-live="polite">Tüm değişiklikler kaydedildi</span><div style="display:flex;gap:8px"><button type="button" class="btn outline" data-cancel>Vazgeç</button><button type="submit" class="btn" data-save>Değişiklikleri kaydet</button></div></div>
+              </form>
+            </div>
+
+            <div class="stack" data-spanel="kurallar" hidden>
+              <form id="ay-kural" class="card" novalidate>
+                <div class="card-h"><h2>Rezervasyon kuralları</h2><p>Yeni kurallar yalnızca bundan sonraki rezervasyonlara uygulanır.</p></div>
+                <div class="card-c">
+                  <div class="form-grid">
+                    <div class="field"><label class="label" for="ay-acilis">Rezervasyon açılışı</label><select class="select" id="ay-acilis"><option value="7">7 gün önce</option><option value="14" selected>14 gün önce</option><option value="30">30 gün önce</option></select><span class="hint">Dersten en fazla bu kadar önce açılır.</span></div>
+                    <div class="field"><label class="label" for="ay-iptal">Ücretsiz iptal süresi</label><select class="select" id="ay-iptal"><option value="2">2 saat önce</option><option value="6">6 saat önce</option><option value="12" selected>12 saat önce</option><option value="24">24 saat önce</option></select><span class="hint">Süre geçince iptalde hak iade edilmez.</span></div>
+                    <div class="field"><label class="label" for="ay-yoklama">Yoklamayı kapat</label><select class="select" id="ay-yoklama"><option value="1" selected>Ders bitince 1 saat sonra</option><option value="24">Ders bitince 24 saat sonra</option><option value="0">Elle kapat</option></select><span class="hint">Kapanan yoklamayı yalnızca yönetici düzeltebilir.</span></div>
+                    <div class="field"><label class="label" for="ay-teklif">Yer teklifi süresi</label><select class="select" id="ay-teklif"><option value="15">15 dakika</option><option value="30" selected>30 dakika</option><option value="60">60 dakika</option><option value="120">2 saat</option></select><span class="hint">Bekleme listesinde sıradaki üyenin yanıt süresi. Seans başlayınca biter.</span></div>
+                  </div>
+                  <div class="rows" style="margin-top:16px">
+                    <div class="row"><div><p class="t"><label for="ay-bekleme">Bekleme listesi</label></p><p class="d">Dolu seansta üyeler sıraya girer, yer açılınca ilk sıradakine bildirim gider.</p></div><input type="checkbox" class="switch" id="ay-bekleme" role="switch" checked></div>
+                    <div class="row"><div><p class="t"><label for="ay-gec">Geç iptalde hakkı düşür</label></p><p class="d">Ücretsiz iptal süresinden sonra iptal edilen derste hak kullanılmış sayılır.</p></div><input type="checkbox" class="switch" id="ay-gec" role="switch" checked></div>
+                    <div class="row"><div><p class="t"><label for="ay-gelmedi">Gelmeyen üyenin hakkı düşsün</label></p><p class="d">Yoklamada "Gelmedi" işaretlenen üyenin ayrılmış hakkı kullanılmış olur.</p></div><input type="checkbox" class="switch" id="ay-gelmedi" role="switch" checked></div>
+                  </div>
+                </div>
+                <div class="card-f"><span class="status" data-st aria-live="polite">Tüm değişiklikler kaydedildi</span><div style="display:flex;gap:8px;flex-wrap:wrap;justify-content:flex-end"><button type="button" class="btn ghost" id="ay-reset">Varsayılana sıfırla</button><button type="button" class="btn outline" data-cancel>Vazgeç</button><button type="submit" class="btn" data-save>Değişiklikleri kaydet</button></div></div>
+              </form>
+            </div>
+
+                        <div class="stack" data-spanel="politika" hidden>
+              <div class="card">
+                <div class="card-h"><h2>Politikalar</h2><p>Üyelerin tabi olduğu kurallar. Her değişiklik yeni sürüm olarak yayımlanır ve yalnız sonraki rezervasyon ve satışlara uygulanır.</p></div>
+                <div class="card-c table-wrap"><table class="list static"><thead><tr><th>Politika</th><th>Yürürlükteki sürüm</th><th>Özet</th><th class="r">Eylem</th></tr></thead><tbody id="po-body"></tbody></table></div>
+              </div>
+            </div>
+
+            <div class="stack" data-spanel="salonlar" hidden>
+              <form id="ay-salon" class="card" novalidate>
+                <div class="card-h"><h2>Salonlar</h2><p>Oda sınırı, seans kontenjanının aşamayacağı üst değerdir.</p></div>
+                <div class="card-c table-wrap">
+                  <table class="list static">
+                    <thead><tr><th>Salon</th><th>Oda sınırı</th><th>Gelecek seanslar</th><th>Açık</th></tr></thead>
+                    <tbody id="ay-rooms"></tbody>
+                  </table>
+                  <p class="note" id="ay-room-note"><i data-i="lock"></i><span>Sınırı, o salondaki gelecek seansların kontenjanının altına indiremezsin.</span></p>
+                </div>
+                <div class="card-f"><span class="status" data-st aria-live="polite">Tüm değişiklikler kaydedildi</span><div style="display:flex;gap:8px"><button type="button" class="btn outline" data-cancel>Vazgeç</button><button type="submit" class="btn" data-save>Değişiklikleri kaydet</button></div></div>
+              </form>
+            </div>
+
+            <div class="stack" data-spanel="bildirim" hidden>
+              <div class="card">
+                <div class="card-h"><h2>E-posta bildirimleri</h2><p>Ayarlar anında uygulanır, ayrıca kaydetmen gerekmez.</p></div>
+                <div class="card-c"><div class="rows" id="ay-notif"></div></div>
+              </div>
+
+              <p class="note" id="ay-nt-basic" hidden style="margin:0"><i data-i="lock"></i><span>Başlangıç planında üyelere yalnızca işlem bildirimleri gider: rezervasyon onayı, iptal, ödeme makbuzu. Hatırlatma ve sessiz saatler Stüdyo planında açılır.</span></p>
+              <form id="ay-hat" class="card" novalidate>
+                <div class="card-h"><h2>Üye hatırlatmaları</h2><p>Üyelere giden otomatik hatırlatmalar. Bu bölüm tek çubukla kaydedilir.</p></div>
+                <div class="card-c" style="display:grid;gap:20px">
+                  <div class="rows" id="ay-hat-rows"></div>
+                  <div><p class="sub">Kanallar</p><div class="rows" id="ay-hat-ch"></div></div>
+                  <div style="display:grid;gap:12px">
+                    <p class="sub" style="margin:0">Sessiz saatler</p>
+                    <div class="opt-row"><div><p class="t"><label for="ay-q-on">Sessiz saatleri uygula</label></p><p class="d">Bu aralıkta üyeye hatırlatma gitmez, aralık bitince gönderilir.</p></div><input type="checkbox" class="switch" id="ay-q-on" role="switch" checked></div>
+                    <div class="form-grid two-col">
+                      <div class="field"><label class="label" for="ay-q-a">Başlangıç</label><input class="input tnum" id="ay-q-a" type="time" value="22:00"></div>
+                      <div class="field"><label class="label" for="ay-q-b">Bitiş</label><input class="input tnum" id="ay-q-b" type="time" value="08:00"></div>
+                      <div class="field" style="grid-column:1/-1"><label class="label" for="ay-q-tz">Saat dilimi<span class="hint">Stüdyo ayarından gelir</span></label><input class="input" id="ay-q-tz" value="Europe/Istanbul" readonly></div>
+                    </div>
+                    <p class="note" style="margin:0"><i data-i="clock"></i><span id="ay-q-n"></span></p>
+                    <p class="note" style="margin:0"><i data-i="lock"></i><span>Zorunlu işlem bildirimleri (rezervasyon onayı, iptal, yer teklifi, ödeme makbuzu) tercihlerden ve sessiz saatten etkilenmez.</span></p>
+                  </div>
+                  <div>
+                    <p class="sub">Gönderim önizlemesi<span class="muted" style="font-weight:400"> · kaydedilmemiş değerlerle, örnek ders saatleri</span></p>
+                    <table class="list static"><thead><tr><th>Ders, Per 5 Kas</th><th>Yaklaşan ders hatırlatması</th></tr></thead><tbody id="ay-hat-pv"></tbody></table>
+                  </div>
+                  <p class="mg-warn" id="ay-hat-err" hidden><i data-i="ban"></i><span></span></p>
+                </div>
+                <div class="card-f"><span class="status" data-st aria-live="polite">Tüm değişiklikler kaydedildi</span><div style="display:flex;gap:8px"><button type="button" class="btn outline" data-cancel>Vazgeç</button><button type="submit" class="btn" data-save>Değişiklikleri kaydet</button></div></div>
+              </form>
+            </div>
+
+                        <div class="stack" data-spanel="yayin" hidden>
+                          <form id="ay-yayin" class="card" novalidate>
+                            <div class="card-h"><h2>Herkese açık sayfa</h2><p>Giriş yapmadan görülen ders programı, etkinlikler ve başvuru formu.</p></div>
+                            <div class="card-c">
+                              <div class="rows">
+                                <div class="row"><div><p class="t"><label for="ay-py-on">Sayfayı yayınla</label></p><p class="d">Kapalıyken adres "bu sayfa şu an yayında değil" gösterir ve başvuru alınmaz.</p></div><input type="checkbox" class="switch" id="ay-py-on" role="switch" checked></div>
+                              </div>
+                              <div class="form-grid" style="margin-top:16px">
+                                <div class="field span2"><label class="label" for="ay-py-slug">Sayfa adresi</label><div style="display:flex;align-items:center;gap:8px"><span class="muted tnum" style="white-space:nowrap">ftksaas.example/s/</span><input class="input" id="ay-py-slug" value="ornek-dans" autocomplete="off" spellcheck="false"></div><span class="hint" id="ay-py-slug-h">Küçük harf, rakam ve tire, 3-40 karakter.</span></div>
+                                <div class="field"><label class="label" for="ay-py-yer">Doluluk gösterimi</label><select class="select" id="ay-py-yer"><option value="durum" selected>Müsait / Dolu</option><option value="sayi">Kalan yer sayısı</option></select></div>
+                              </div>
+                              <div class="rows" style="margin-top:16px">
+                                <div class="row"><div><p class="t"><label for="ay-py-ders">Ders programını göster</label></p><p class="d">Önümüzdeki iki haftanın grup dersleri. Özel dersler hiç gösterilmez.</p></div><input type="checkbox" class="switch" id="ay-py-ders" role="switch" checked></div>
+                                <div class="row"><div><p class="t"><label for="ay-py-etk">Etkinlikleri göster</label></p><p class="d">Yalnızca yayınlanmış etkinlik ve atölyeler.</p></div><input type="checkbox" class="switch" id="ay-py-etk" role="switch" checked></div>
+                                <p class="note" id="ay-py-note" hidden style="margin:8px 0 0"><i data-i="lock"></i><span>Başlangıç planında herkese açık sayfada yalnızca ders programı ve başvuru formu yer alır. Etkinlikler Stüdyo planında açılır.</span></p>
+                                <div class="row"><div><p class="t"><label for="ay-py-egt">Eğitmen adlarını göster</label></p><p class="d">Kapalıyken derslerde eğitmen yazmaz.</p></div><input type="checkbox" class="switch" id="ay-py-egt" role="switch" checked></div>
+                                <div class="row"><div><p class="t"><label for="ay-py-form">Başvuru formunu aç</label></p><p class="d">Gelen başvurular Adaylar > Başvurular kutusuna düşer, otomatik aday ya da üye oluşmaz.</p></div><input type="checkbox" class="switch" id="ay-py-form" role="switch" checked></div>
+                              </div>
+                              <div class="field" style="margin-top:16px"><label class="label" for="ay-py-cons">İletişim onayı cümlesi<span class="hint" id="ay-py-ver">Form sürüm 2</span></label><input class="input" id="ay-py-cons" value="Stüdyonun benimle telefon veya e-posta ile iletişime geçmesini kabul ediyorum." autocomplete="off"><span class="hint" id="ay-py-cons-h">Cümle değişince form sürümü artar. Eski başvurular kendi sürümüyle kalır.</span></div>
+                            </div>
+                            <div class="card-f"><span class="status" data-st aria-live="polite">Tüm değişiklikler kaydedildi</span><div style="display:flex;gap:8px;flex-wrap:wrap;justify-content:flex-end"><button type="button" class="btn ghost" id="ay-py-cp"><i data-i="copy"></i>Bağlantıyı kopyala</button><button type="button" class="btn outline" id="ay-py-pv"><i data-i="monitor"></i>Sayfayı önizle</button><button type="button" class="btn outline" data-cancel>Vazgeç</button><button type="submit" class="btn" data-save>Değişiklikleri kaydet</button></div></div>
+                          </form>
+                          <p class="status">Önizleme kayıtlı ayarları gösterir. Kaydedilmemiş değişiklikler ziyaretçilere yansımaz.</p>
+                        </div>
+                        <div class="stack" data-spanel="sablon" hidden>
+              <div class="card">
+                <div class="card-h"><h2>E-posta şablonları</h2><p>Otomasyon ve hatırlatmalarda kullanılan metinler. Yalnız hatırlatma ve işlemsel şablonlar vardır, kampanya postası yoktur.</p></div>
+                <div class="card-c table-wrap"><table class="list static"><thead><tr><th>Şablon</th><th>Tür</th><th>Durum</th><th>Kullanan otomasyon</th><th class="r">Eylem</th></tr></thead><tbody id="tp-body"></tbody></table></div>
+              </div>
+            </div>
+
+            <div class="stack" data-spanel="ekip" hidden>
+              <div class="tabs" id="tm-tabs" role="tablist" aria-label="Ekip bölümleri" style="max-width:100%;overflow-x:auto;justify-self:start">
+                <button type="button" role="tab" data-tm="people" aria-selected="true">Kişiler<span class="pill-n" id="tm-n"></span></button>
+                <button type="button" role="tab" data-tm="perm" aria-selected="false">İzinler</button>
+              </div>
+              <div class="card" data-tmp="people">
+                <div class="card-h" style="display:flex;align-items:flex-start;justify-content:space-between;gap:16px"><div><h2>Ekip üyeleri</h2><p>Rol ve izinler kişiye bağlıdır. Eğitmenler Stüdyo sayfasında yönetilir.</p></div><button type="button" class="btn" id="tm-add"><i data-i="userplus"></i>Kişi davet et</button></div>
+                <div class="card-c table-wrap">
+                  <table class="list static"><thead><tr><th>Kişi</th><th>Roller</th><th>Durum</th><th class="r">Eylem</th></tr></thead><tbody id="tm-body"></tbody></table>
+                  <p class="note"><i data-i="lock"></i><span>Sahip rolü tek başına finans ya da merkez yetkisi vermez. Bu yetkiler Merkez yöneticisi rolüyle ya da Personel izinleriyle gelir.</span></p>
+                </div>
+              </div>
+              <form id="ay-izin" class="card" data-tmp="perm" hidden novalidate>
+                <div class="card-h"><h2>İzin matrisi</h2><p>Merkez yöneticisi tüm merkez işlemlerini yapar. Personel izinlerini buradan ayarla. Ekip ve plan yalnız Sahip'tedir.</p></div>
+                <div class="card-c table-wrap" style="display:grid;gap:12px">
+                  <table class="list static" id="tm-perm"></table>
+                  <p class="mg-warn" id="tm-perr" hidden><i data-i="ban"></i><span></span></p>
+                </div>
+                <div class="card-f"><span class="status" id="tm-pst" aria-live="polite">Tüm değişiklikler kaydedildi</span><div style="display:flex;gap:8px"><button type="button" class="btn outline" id="tm-pcancel" disabled>Vazgeç</button><button type="submit" class="btn" id="tm-psave" disabled>Değişiklikleri kaydet</button></div></div>
+              </form>
+            </div>
+
+            <div class="stack" data-spanel="org" hidden><div id="org-root" style="display:grid;gap:16px;grid-template-columns:minmax(0,1fr)"></div></div>
+            <div class="stack" data-spanel="gecmis" hidden>
+              <div class="card">
+                <div class="card-h"><h2>Değişiklik geçmişi</h2><p>Ayarlarda kimin neyi ne zaman değiştirdiği.</p></div>
+                <div class="toolbar"><div class="field" style="min-width:12rem"><label class="label" for="hs-f">Bölüm</label><select class="select" id="hs-f"></select></div></div>
+                <div class="card-c table-wrap"><table class="list static"><thead><tr><th>Zaman</th><th>Kişi</th><th>Bölüm</th><th>Değişiklik</th></tr></thead><tbody id="hs-body"></tbody></table></div>
+                <div class="card-f"><span class="status tnum" id="hs-cnt"></span></div>
+              </div>
+            </div>
+
+            <div class="stack" data-spanel="plan" hidden>
+              <div class="card">
+                <div class="card-h" style="display:flex;align-items:flex-start;justify-content:space-between;gap:16px"><div><h2>Plan ve kullanım</h2><p>Stüdyo planı, aylık faturalanır.</p></div><span class="badge solid" id="ay-pl-badge">Stüdyo</span></div>
+                <div class="card-c">
+                  <div id="ay-pl-note"></div>
+                  <div class="ent"><div class="ent-h"><b>Aktif üye</b><span class="tnum muted" id="ay-pl-mem">10 / 250</span></div><div class="bar"><i id="ay-pl-mem-b" style="width:4%"></i></div></div>
+                  <div class="ent"><div class="ent-h"><b>Salon</b><span class="tnum muted" id="ay-pl-sal">3 / 5</span></div><div class="bar"><i id="ay-pl-sal-b" style="width:60%"></i></div></div>
+                  <div class="ent"><div class="ent-h"><b>Yönetici hesabı</b><span class="tnum muted" id="ay-pl-adm">1 / 3</span></div><div class="bar"><i id="ay-pl-adm-b" style="width:33%"></i></div></div>
+                </div>
+                <div class="card-f"><span class="status" id="ay-pl-st">Sonraki fatura: 1 Aralık, ₺990</span><span style="display:inline-flex;gap:8px;flex-wrap:wrap"><button type="button" class="btn ghost sm" id="ay-pl-pay">Havale bildir</button><button type="button" class="btn outline sm" id="ay-plan">Planı değiştir</button></span></div>
+              </div>
+              <div class="card"><div class="card-h"><h2>Fatura ve ödeme</h2><p>Ödeme yöntemi ve geçmiş faturalar.</p></div>
+                <div class="card-c rows"><div class="row"><div><p class="t" id="ay-pl-card">Visa •••• 4242</p><p class="d" id="ay-pl-card-d">Son kullanma 08/28 · Sonraki fatura bu karttan alınır.</p></div><button type="button" class="btn outline sm" id="ay-pl-cardb">Kartı güncelle</button></div></div>
+                <div class="card-c" id="ay-pl-inv" style="padding-top:0"></div>
+              </div>
+              <div class="card"><div class="card-h"><h2>Fatura bilgileri</h2><p>Faturalarda görünen unvan ve vergi bilgisi. Değişiklik yalnızca sonraki faturaları etkiler, kesilmiş faturalar aynı kalır.</p></div>
+                <div class="card-c"><ul class="aff" id="ay-bl"></ul></div>
+                <div class="card-f"><span class="status" id="ay-bl-st">Son güncelleme: 12 Eki, Ayşe Y.</span><button type="button" class="btn outline sm" id="ay-bl-edit">Düzenle</button></div>
+              </div>
+              <div class="card"><div class="card-h"><h2>Aboneliği iptal et</h2><p>Dönem sonuna kadar kullanmaya devam edersin, verilerin silinmez.</p></div><div class="card-f"><span class="status" id="ay-pl-cs">Abonelik etkin.</span><button type="button" class="btn outline sm" id="ay-pl-cancel">Aboneliği iptal et</button></div></div>
+            </div>
+          </div>
+        </div>
+      </section>

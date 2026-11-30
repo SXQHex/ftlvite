@@ -1,0 +1,18 @@
+const {chromium}=require('playwright');const fs=require('fs');
+(async()=>{const s=fs.readFileSync('ftksaas-tasarim.html','utf8');
+fs.writeFileSync('test2.html','<!doctype html><html lang="tr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"></head><body>'+s.replace('var SHARED = {};','var SHARED = {}; window.__SH = SHARED;')+'</body></html>');
+const b=await chromium.launch();const errs=[];
+const p=await (await b.newContext({viewport:{width:1280,height:900}})).newPage();p.setDefaultTimeout(6000);p.on('pageerror',e=>errs.push('PE '+e.message));p.on('console',m=>{if(m.type()==='error'&&!/font|ERR_|net::/i.test(m.text()))errs.push(m.text())});await p.route(/fonts\./,r=>r.abort());await p.goto('file://'+process.cwd()+'/test2.html');
+const go=async h=>{await p.evaluate(x=>location.hash=x,h);await p.waitForTimeout(300)};const vis=id=>p.evaluate(i=>!document.getElementById(i).closest('[hidden]'),id);
+await go('#a-kayit');await p.fill('#ax-sn','Deniz Kaya');await p.fill('#ax-se','deniz@ornek.test');await p.fill('#ax-sp','parola12345');await p.check('#ax-sc');await p.click('#ax-sf button[type=submit]');await p.waitForTimeout(300);
+await p.click('#ax-vopen');await go('#a-giris');await p.fill('#ax-le','deniz@ornek.test');await p.fill('#ax-lp','parola12345');await p.click('#ax-lf button[type=submit]');await p.waitForTimeout(400);
+console.log('hash',await p.evaluate(()=>location.hash),'wizard',await vis('ax-kf'));
+await p.click('#ax-kgo');console.log('err1',await p.evaluate(()=>document.getElementById('ax-kn-h').textContent));
+await p.fill('#ax-kn','Kaya Dans Atölyesi');await p.fill('#ax-kc','Kadıköy');await p.click('#ax-kgo');console.log('step',await p.evaluate(()=>document.getElementById('ax-kp').textContent));
+await p.fill('#ax-kk','99');await p.click('#ax-kgo');console.log('err2',await p.evaluate(()=>document.getElementById('ax-kk-h').textContent));
+await p.fill('#ax-kk','12');await p.click('#ax-kgo');console.log('sum',(await p.evaluate(()=>document.getElementById('ax-ks').innerText)).replace(/\n/g,' | '));
+await p.click('#ax-kgo');await p.waitForTimeout(400);
+console.log('studio',await p.evaluate(()=>document.querySelector('.studio-txt b').textContent+' / '+document.querySelector('.studio-txt small').textContent),'hash',await p.evaluate(()=>location.hash));
+await p.evaluate(()=>window.__SH.roleTo('auth'));await go('#a-kurulum');console.log('redirect',await p.evaluate(()=>location.hash));
+console.log('dup ids',await p.evaluate(()=>{const m={};document.querySelectorAll('[id]').forEach(e=>m[e.id]=(m[e.id]||0)+1);return Object.keys(m).filter(k=>m[k]>1)}));
+console.log('ERRS',errs.join('|')||'none');await b.close()})();

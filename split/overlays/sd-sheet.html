@@ -1,0 +1,14 @@
+<aside id="sd-sheet" class="sheet" role="dialog" aria-modal="true" aria-labelledby="sd-title" hidden>
+  <div class="sheet-h">
+    <div><h2 id="sd-title">Eğitmen ekle</h2><p class="muted" id="sd-sub"></p></div>
+    <button type="button" class="btn ghost icon sm" id="sd-x" aria-label="Kapat"><i data-i="x"></i></button>
+  </div>
+  <form class="sheet-b" id="sd-form" novalidate>
+    <div class="field" id="sd-f-ad"><label class="label" for="sd-ad">Ad soyad</label><input class="input" id="sd-ad" autocomplete="off"></div>
+    <div class="field"><label class="label" for="sd-posta">E-posta<span class="hint" id="sd-posta-h"></span></label><input class="input" id="sd-posta" type="email" placeholder="ad@ornek.test" autocomplete="off"></div>
+    <fieldset class="scope" id="sd-dersler"><legend class="label">Verdiği dersler</legend></fieldset>
+    <div class="opt-row" id="sd-f-on"><div><p class="t"><label for="sd-on">Aktif</label></p><p class="d" id="sd-on-d">Pasif eğitmen yeni seansa atanamaz.</p></div><input type="checkbox" class="switch" id="sd-on" role="switch" checked></div>
+    <p class="note" id="sd-err" style="color:var(--destructive)" hidden><i data-i="ban"></i><span></span></p>
+  </form>
+  <div class="sheet-f"><button type="button" class="btn outline" id="sd-cancel">Vazgeç</button><button type="button" class="btn" id="sd-save" disabled>Kaydet</button></div>
+</aside>

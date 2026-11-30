@@ -1,0 +1,26 @@
+<section class="view" data-view="denetim" hidden>
+        <div class="page-head">
+          <div><h1>Denetim</h1><p>Kim, neyi, ne zaman yaptı ve uzun işlerin durumu. Kayıtlar değiştirilemez ve silinemez.</p></div>
+          <div class="page-actions"><button type="button" class="btn outline" id="dn-exp"><i data-i="upload"></i>Kaydı dışa aktar</button></div>
+        </div>
+        <div class="tabs" role="tablist" aria-label="Denetim bölümleri" id="dn-tabs" style="margin-bottom:16px">
+          <button type="button" role="tab" data-dt="kayit" aria-selected="true">Denetim kaydı</button>
+          <button type="button" role="tab" data-dt="islem" aria-selected="false">İşlemler <span class="pill-n tnum" id="dn-n" hidden></span></button>
+        </div>
+        <div id="dn-p-kayit">
+          <div class="card">
+            <div class="toolbar">
+              <div class="searchbox"><i data-i="search"></i><input class="input" id="dn-q" placeholder="Kişi, işlem veya nesne ara" aria-label="Denetim kaydında ara"></div>
+              <select class="select" id="dn-mod" aria-label="Modül" style="width:10rem"></select>
+              <select class="select" id="dn-res" aria-label="Sonuç" style="width:9rem"><option value="">Tüm sonuçlar</option><option value="ok">Başarılı</option><option value="fail">Başarısız</option><option value="denied">Reddedildi</option></select>
+              <div class="seg" role="group" aria-label="Dönem" id="dn-per"><button type="button" data-p="1" aria-pressed="false">Bugün</button><button type="button" data-p="7" aria-pressed="false">7 gün</button><button type="button" data-p="30" aria-pressed="true">30 gün</button><button type="button" data-p="0" aria-pressed="false">Tümü</button></div>
+            </div>
+            <div class="card-c table-wrap"><table class="list"><thead><tr><th>Zaman</th><th>Kişi</th><th>İşlem</th><th>Nesne</th><th>Sonuç</th></tr></thead><tbody id="dn-body"></tbody></table></div>
+            <div class="card-f"><span class="status" id="dn-st" aria-live="polite"></span><button type="button" class="btn outline sm" id="dn-more" hidden>Daha fazla göster</button></div>
+          </div>
+        </div>
+        <div id="dn-p-islem" hidden>
+          <div class="kpis" id="dn-kpi"></div>
+          <div class="card"><div class="card-h"><h2>İşlemler</h2><p>Önizleme, onay ve uzun süren işler. Kısmen tamamlanan ve yeniden denenecek işler tamamlanmış sayılmaz.</p></div><div class="card-c" id="dn-ops"></div></div>
+        </div>
+      </section>

@@ -1,0 +1,26 @@
+<section class="view" data-view="talepler" hidden>
+        <div class="page-head">
+          <div>
+            <h1>Özel ders talepleri</h1>
+            <p>Üyelerin istediği saatler. Talep, onaylanana kadar kesin rezervasyon değildir.</p>
+          </div>
+        </div>
+        <div class="kpis" id="tl-kpi"></div>
+        <div class="card">
+          <div class="toolbar">
+            <div class="seg" role="group" aria-label="Durum" id="tl-filter">
+              <button type="button" data-f="pend" aria-pressed="true">Bekleyen</button>
+              <button type="button" data-f="alt" aria-pressed="false">Alternatif önerildi</button>
+              <button type="button" data-f="done" aria-pressed="false">Sonuçlanan</button>
+              <button type="button" data-f="all" aria-pressed="false">Tümü</button>
+            </div>
+          </div>
+          <div class="table-wrap" style="padding:0 20px 4px">
+            <table class="list">
+              <thead><tr><th>Üye</th><th>İstenen zaman</th><th>Eğitmen</th><th>Talep</th><th>Durum</th></tr></thead>
+              <tbody id="tl-body"></tbody>
+            </table>
+          </div>
+          <div class="card-f"><span class="status tnum" id="tl-count"></span><span class="status">Satıra tıklayarak talebi incele.</span></div>
+        </div>
+      </section>

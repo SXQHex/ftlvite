@@ -1,0 +1,59 @@
+<section class="view" data-view="adaylar" hidden>
+        <div class="page-head">
+          <div>
+            <h1>Adaylar</h1>
+            <p>Üye olmadan önce stüdyoyla ilgilenen kişiler. Deneme dersinden üyeliğe kadar takip et.</p>
+          </div>
+          <div class="page-actions"><button type="button" class="btn" id="ld-add"><i data-i="plus"></i>Aday ekle</button></div>
+        </div>
+        <div class="kpis" id="ld-kpi"></div>
+        <div class="card fn" id="ld-fn" role="group" aria-label="Aşama"></div>
+        <div class="card">
+          <div class="card-h" style="padding-bottom:12px;border-bottom:1px solid var(--border)">
+            <div class="tabs" role="tablist" aria-label="Aday bölümleri" id="lt-tabs" style="max-width:100%;overflow-x:auto">
+              <button type="button" role="tab" data-lt="board" aria-selected="true">Pano</button>
+              <button type="button" role="tab" data-lt="tasks" aria-selected="false">Takipler<span class="pill-n tnum" id="lt-n-tasks">0</span></button>
+              <button type="button" role="tab" data-lt="apps" aria-selected="false">Başvurular<span class="pill-n tnum" id="lt-n-apps">0</span></button>
+              <button type="button" role="tab" data-lt="list" aria-selected="false">Liste</button>
+            </div>
+          </div>
+          <p class="note" id="ld-basic" hidden style="margin:0 20px 12px"><i data-i="lock"></i><span>Başlangıç planında temel aday takibi var: aday ekle, not düş, takip planla, üyeye çevir. Deneme teklifi, ortak başvuru kutusu ve segmentler Stüdyo planında açılır.</span></p>
+          <div data-lp="board">
+            <div class="toolbar">
+              <span class="status" id="lb-msg">Kartı sürükle ya da Alt + ok tuşlarıyla aşama değiştir.</span>
+              <select class="select" id="lb-own" aria-label="Sorumlu" style="margin-left:auto;width:9.5rem;height:32px"><option value="">Tüm sorumlular</option><option>Ayşe Y.</option><option>Elif K.</option></select>
+            </div>
+            <div class="kb" id="lb-board"></div>
+          </div>
+          <div data-lp="tasks" hidden>
+            <div class="toolbar">
+              <span class="status tnum" id="lt-s"></span>
+              <select class="select" id="lt-own" aria-label="Sorumlu" style="margin-left:auto;width:9.5rem;height:32px"><option value="">Tüm sorumlular</option><option>Ayşe Y.</option><option>Elif K.</option></select>
+              <button type="button" class="btn outline sm" id="lt-add"><i data-i="plus"></i>Takip ekle</button>
+            </div>
+            <div id="lt-body" style="padding:0 20px 8px"></div>
+          </div>
+          <div data-lp="apps" hidden>
+            <div class="toolbar">
+              <span class="status" id="ba-s"></span>
+              <div class="seg" role="group" aria-label="Başvuru durumu" id="ba-f" style="margin-left:auto"><button type="button" data-f="open" aria-pressed="true">Açık</button><button type="button" data-f="done" aria-pressed="false">Tamamlanan</button></div>
+            </div>
+            <p class="note" style="margin:0 20px 12px"><i data-i="lock"></i><span>Başvurular herkese açık ders sayfasından gelir. Telefon eşleşmesi yalnızca öneridir, kişi bilgileri otomatik birleşmez. Aynı kişinin başvuruları ayrı geçmiş olarak durur.</span></p>
+            <div class="table-wrap" style="padding:0 20px 8px">
+              <table class="list" style="min-width:44rem"><thead><tr><th>Başvuran</th><th>İlgi</th><th>Gönderim</th><th>İzin</th><th>Öneri</th></tr></thead><tbody id="ba-body"></tbody></table>
+            </div>
+          </div>
+          <div data-lp="list" hidden>
+            <div class="toolbar">
+              <div class="searchbox"><i data-i="search"></i><input class="input" id="ld-search" placeholder="Aday ara" aria-label="Aday ara"></div>
+            </div>
+            <div class="table-wrap" style="padding:0 20px 4px">
+              <table class="list" style="min-width:46rem">
+                <thead><tr><th>Aday</th><th>Kaynak</th><th>İlgilendiği ders</th><th>Aşama</th><th>Sonraki adım</th></tr></thead>
+                <tbody id="ld-body"></tbody>
+              </table>
+            </div>
+            <div class="card-f"><span class="status tnum" id="ld-count"></span><span class="status">Satıra tıklayarak adayı aç.</span></div>
+          </div>
+        </div>
+      </section>

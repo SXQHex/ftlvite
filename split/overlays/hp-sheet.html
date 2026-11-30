@@ -1,0 +1,24 @@
+<aside id="hp-sheet" class="sheet" role="dialog" aria-modal="true" aria-labelledby="hp-title" hidden>
+  <div class="sheet-h"><div><h2 id="hp-title"></h2><p class="muted" id="hp-sub"></p></div><button type="button" class="btn ghost icon sm" id="hp-x" aria-label="Kapat"><i data-i="x"></i></button></div>
+  <form class="sheet-b" id="hp-form" novalidate>
+    <div id="hp-new" style="display:grid;gap:16px">
+      <div class="field"><label class="label" for="hp-who2">Eğitmen</label><select class="select" id="hp-who2"></select><span class="hint" id="hp-who-h"></span></div>
+      <div class="form-grid two-col">
+        <div class="field"><label class="label" for="hp-amt">Tutar<span class="hint">₺</span></label><input class="input tnum" id="hp-amt" inputmode="numeric"></div>
+        <div class="field"><label class="label" for="hp-d">Tarih</label><input class="input tnum" id="hp-d" type="date" max="2026-11-04" value="2026-11-04"></div>
+      </div>
+      <div class="field"><span class="label">Yöntem</span><div class="seg" role="group" aria-label="Yöntem" id="hp-m"><button type="button" aria-pressed="true">Havale</button><button type="button" aria-pressed="false">Nakit</button></div></div>
+      <div class="field"><label class="label" for="hp-note">Not<span class="hint">İsteğe bağlı</span></label><input class="input" id="hp-note"></div>
+      <label class="opt" id="hp-over-w" hidden><input type="checkbox" id="hp-over"><span><b>Fazla ödemeyi onaylıyorum</b><small>Fazlası eğitmenin avansı olarak kalır, sonraki hakedişlerden düşer</small></span></label>
+    </div>
+    <div id="hp-fix" hidden style="display:grid;gap:16px">
+      <ul class="aff" id="hp-orig" style="margin-top:0"></ul>
+      <div class="field"><span class="label">Düzeltme</span><div class="seg" role="group" aria-label="Düzeltme" id="hp-k"><button type="button" aria-pressed="true">Artır</button><button type="button" aria-pressed="false">Azalt</button></div></div>
+      <div class="field"><label class="label" for="hp-famt">Fark<span class="hint">₺</span></label><input class="input tnum" id="hp-famt" inputmode="numeric" style="max-width:8rem"></div>
+      <div class="field"><label class="label" for="hp-why">Gerekçe<span class="hint">Zorunlu</span></label><textarea class="input" id="hp-why" rows="2" placeholder="Örn. Yanlış tutar girildi"></textarea><span class="hint">Özgün kayıt değişmez, yeni bir düzeltme satırı eklenir.</span></div>
+    </div>
+    <div><p class="sub">Etki</p><ul class="aff" id="hp-eff"></ul></div>
+    <p class="mg-warn" id="hp-err" hidden><i data-i="ban"></i><span></span></p>
+  </form>
+  <div class="sheet-f"><button type="button" class="btn outline" id="hp-cancel">Vazgeç</button><button type="button" class="btn" id="hp-ok" disabled>Ödemeyi kaydet</button></div>
+</aside>

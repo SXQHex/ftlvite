@@ -1,0 +1,32 @@
+<section class="view" data-view="uyeler" hidden>
+        <div class="page-head">
+          <div>
+            <h1>Üyeler</h1>
+            <p>Üyelerin hakları, sıradaki dersleri ve açık borçları.</p>
+          </div>
+          <div class="page-actions"><a class="btn outline" href="#uye-hesaplar"><i data-i="link"></i>Davetler ve hesaplar</a><a class="btn outline" href="#uye-birlestir"><i data-i="merge"></i>Kişileri birleştir <span class="pill-n tnum" id="mg-badge">3</span></a><button type="button" class="btn outline" id="st-imp"><i data-i="upload"></i>İçe aktar</button><button type="button" class="btn" id="st-add"><i data-i="userplus"></i>Üye davet et</button></div>
+        </div>
+        <div class="split">
+          <div class="card">
+            <div class="toolbar">
+              <div class="searchbox"><i data-i="search"></i><input class="input" id="st-search" placeholder="Üye ara" aria-label="Üye ara"></div>
+              <div class="seg" role="group" aria-label="Durum" id="st-filter">
+                <button type="button" data-f="all" aria-pressed="true">Tümü</button>
+                <button type="button" data-f="on" aria-pressed="false">Aktif</button>
+                <button type="button" data-f="off" aria-pressed="false">Pasif</button>
+              </div>
+            </div>
+            <div class="table-wrap" style="padding:0 20px 4px">
+              <table class="list">
+                <thead><tr><th>Üye</th><th>Durum</th><th>Hak</th><th>Sıradaki ders</th><th>Borç</th></tr></thead>
+                <tbody id="st-body"></tbody>
+              </table>
+            </div>
+            <div class="card-f">
+              <span class="status tnum" id="st-count"></span>
+              <div style="display:flex;gap:8px"><button type="button" class="btn outline sm" disabled>Önceki</button><button type="button" class="btn outline sm" disabled>Sonraki</button></div>
+            </div>
+          </div>
+          <aside class="card dock" id="dock" aria-label="Üye özeti"></aside>
+        </div>
+      </section>

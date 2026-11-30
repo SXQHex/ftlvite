@@ -1,0 +1,18 @@
+<section class="view" data-view="p-basvuru" hidden>
+      <div class="phero"><h1>Başvur</h1><p>Bilgilerini bırak, stüdyo sana dönsün. Üye olmak zorunda değilsin.</p></div>
+      <div id="pf-closed" class="card card-c" hidden><p><b>Başvurular şu an kapalı.</b></p><p class="muted" id="pf-closed-p"></p></div>
+      <form class="card" id="pf-form" novalidate>
+        <div class="card-c"><div class="form-grid" style="grid-template-columns:repeat(2,minmax(0,1fr))">
+          <div class="field wide"><label class="label" for="pf-n">Ad soyad</label><input class="input" id="pf-n" autocomplete="name"><span class="hint pf-e" id="pf-n-e" role="alert"></span></div>
+          <div class="field"><label class="label" for="pf-m">E-posta</label><input class="input" id="pf-m" type="email" autocomplete="email"><span class="hint pf-e" id="pf-m-e" role="alert"></span></div>
+          <div class="field"><label class="label" for="pf-t">Telefon</label><input class="input" id="pf-t" inputmode="tel" autocomplete="tel"><span class="hint pf-e" id="pf-t-e" role="alert"></span></div>
+          <div class="field wide"><span class="hint">E-posta veya telefondan en az biri gerekli.</span></div>
+          <div class="field wide"><label class="label" for="pf-i">Ne ilgini çekiyor?</label><select class="select" id="pf-i"><option>Salsa</option><option>Bachata</option><option>Arjantin tango</option><option>Pilates</option><option>Özel ders</option><option>Etkinlik veya atölye</option><option selected>Henüz bilmiyor</option></select></div>
+          <div class="field wide"><label class="label" for="pf-g">Mesaj<span class="hint tnum" id="pf-gc">0 / 500</span></label><textarea class="input" id="pf-g" rows="3" maxlength="500" placeholder="Örn. hiç dans etmedim, hafta içi akşam grubu var mı?"></textarea></div>
+          <div class="field wide" aria-hidden="true" style="position:absolute;left:-9999px;height:0;overflow:hidden"><label for="pf-w">Web sitesi</label><input id="pf-w" tabindex="-1" autocomplete="off"></div>
+          <div class="field wide"><label class="opt"><input type="checkbox" id="pf-c"><span><b id="pf-c-t"></b><small>Bu onay form sürümüyle birlikte kaydedilir. İstediğin zaman iletişimi durdurmasını isteyebilirsin.</small></span></label><span class="hint pf-e" id="pf-c-e" role="alert"></span></div>
+        </div></div>
+        <div class="card-f"><span class="status" id="pf-st">Gönderince başvurun stüdyoya iletilir.</span><button type="submit" class="btn" id="pf-ok">Başvuruyu gönder</button></div>
+      </form>
+      <div id="pf-done" class="card card-c" hidden role="status"><h2 id="pf-done-h"></h2><p class="muted" id="pf-done-p" style="margin-top:4px"></p><div style="margin-top:12px"><button type="button" class="btn outline" id="pf-again">Yeni başvuru</button></div></div>
+    </section>

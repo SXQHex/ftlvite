@@ -1,0 +1,407 @@
+{
+ "2>1": [
+  "$",
+  "refresh",
+  "people",
+  "SHARED",
+  "toast"
+ ],
+ "3>1": [
+  "$",
+  "SHARED",
+  "people",
+  "refresh",
+  "toast"
+ ],
+ "4>1": [
+  "SHARED",
+  "$"
+ ],
+ "5>1": [
+  "SHARED",
+  "$"
+ ],
+ "6>1": [
+  "$",
+  "SHARED",
+  "toast"
+ ],
+ "7>1": [
+  "$",
+  "SHARED",
+  "toast"
+ ],
+ "8>1": [
+  "$",
+  "toast"
+ ],
+ "0>1": [
+  "toast"
+ ],
+ "1>0": [
+  "ic"
+ ],
+ "1>2": [
+  "syncSeats"
+ ],
+ "3>2": [
+  "HOLD",
+  "catN",
+  "CAP",
+  "actives"
+ ],
+ "4>0": [
+  "emptyRow"
+ ],
+ "5>4": [
+  "cur",
+  "badgeOn",
+  "TL",
+  "renderList",
+  "dock",
+  "stu"
+ ],
+ "5>7": [
+  "fzState",
+  "fdI",
+  "frzRule",
+  "negCard",
+  "ledgerCard"
+ ],
+ "5>0": [
+  "swap"
+ ],
+ "6>4": [
+  "stu"
+ ],
+ "7>4": [
+  "TL",
+  "stu",
+  "cur"
+ ],
+ "7>5": [
+  "rf",
+  "profile",
+  "panelRerender"
+ ],
+ "8>4": [
+  "cur"
+ ],
+ "8>5": [
+  "panelRerender"
+ ],
+ "8>7": [
+  "sh3",
+  "closeS3"
+ ],
+ "8>6": [
+  "sh2",
+  "closeS2"
+ ],
+ "9>1": [
+  "SHARED",
+  "toast"
+ ],
+ "10>1": [
+  "toast"
+ ],
+ "11>4": [
+  "stu",
+  "renderList",
+  "dock"
+ ],
+ "11>0": [
+  "swap"
+ ],
+ "11>5": [
+  "profile"
+ ],
+ "11>1": [
+  "toast",
+  "SHARED"
+ ],
+ "12>1": [
+  "SHARED"
+ ],
+ "14>1": [
+  "SHARED",
+  "toast"
+ ],
+ "15>0": [
+  "swap"
+ ],
+ "12>4": [
+  "stu"
+ ],
+ "14>0": [
+  "swap"
+ ],
+ "14>4": [
+  "stu"
+ ],
+ "15>1": [
+  "toast"
+ ],
+ "16>0": [
+  "P",
+  "swap",
+  "emptyRow"
+ ],
+ "16>1": [
+  "SHARED",
+  "toast"
+ ],
+ "17>1": [
+  "SHARED",
+  "toast"
+ ],
+ "17>0": [
+  "swap",
+  "emptyRow"
+ ],
+ "18>1": [
+  "SHARED",
+  "toast"
+ ],
+ "18>0": [
+  "swap",
+  "ic",
+  "emptyRow"
+ ],
+ "19>1": [
+  "SHARED",
+  "toast"
+ ],
+ "20>1": [
+  "SHARED",
+  "toast"
+ ],
+ "20>0": [
+  "swap"
+ ],
+ "19>0": [
+  "swap"
+ ],
+ "21>1": [
+  "SHARED",
+  "toast"
+ ],
+ "21>0": [
+  "swap"
+ ],
+ "22>1": [
+  "SHARED",
+  "toast"
+ ],
+ "22>0": [
+  "swap"
+ ],
+ "23>1": [
+  "SHARED"
+ ],
+ "25>1": [
+  "SHARED"
+ ],
+ "24>0": [
+  "swap"
+ ],
+ "24>1": [
+  "toast",
+  "SHARED"
+ ],
+ "25>0": [
+  "swap"
+ ],
+ "26>1": [
+  "SHARED",
+  "toast"
+ ],
+ "26>0": [
+  "swap"
+ ],
+ "27>1": [
+  "SHARED",
+  "toast"
+ ],
+ "27>0": [
+  "swap"
+ ],
+ "28>1": [
+  "SHARED",
+  "toast"
+ ],
+ "28>0": [
+  "swap"
+ ],
+ "29>0": [
+  "ic",
+  "titles",
+  "swap"
+ ],
+ "29>1": [
+  "SHARED",
+  "toast"
+ ],
+ "30>1": [
+  "SHARED",
+  "toast"
+ ],
+ "30>0": [
+  "swap",
+  "ic"
+ ],
+ "31>1": [
+  "SHARED"
+ ],
+ "31>0": [
+  "swap"
+ ],
+ "32>1": [
+  "SHARED",
+  "toast"
+ ],
+ "32>0": [
+  "swap"
+ ],
+ "33>1": [
+  "SHARED",
+  "toast"
+ ],
+ "33>0": [
+  "swap"
+ ],
+ "34>1": [
+  "SHARED",
+  "toast"
+ ],
+ "34>0": [
+  "swap"
+ ],
+ "35>1": [
+  "SHARED",
+  "toast"
+ ],
+ "35>0": [
+  "ic",
+  "titles",
+  "swap"
+ ],
+ "36>0": [
+  "groups",
+  "swap"
+ ],
+ "36>1": [
+  "SHARED",
+  "toast"
+ ],
+ "37>0": [
+  "swap"
+ ],
+ "37>1": [
+  "toast"
+ ],
+ "38>1": [
+  "SHARED",
+  "toast"
+ ],
+ "38>0": [
+  "swap",
+  "emptyRow"
+ ],
+ "39>1": [
+  "SHARED",
+  "toast"
+ ],
+ "39>0": [
+  "swap"
+ ],
+ "40>1": [
+  "SHARED",
+  "toast"
+ ],
+ "40>0": [
+  "swap",
+  "emptyRow"
+ ],
+ "41>1": [
+  "SHARED",
+  "toast"
+ ],
+ "41>0": [
+  "swap"
+ ],
+ "42>1": [
+  "SHARED",
+  "toast"
+ ],
+ "42>0": [
+  "swap"
+ ],
+ "43>1": [
+  "SHARED",
+  "toast"
+ ],
+ "43>0": [
+  "swap"
+ ],
+ "46>1": [
+  "SHARED",
+  "toast"
+ ],
+ "46>4": [
+  "stu",
+  "TL",
+  "select"
+ ],
+ "51>1": [
+  "SHARED",
+  "toast"
+ ],
+ "52>1": [
+  "SHARED"
+ ],
+ "52>0": [
+  "swap"
+ ],
+ "44>4": [
+  "stu"
+ ],
+ "46>0": [
+  "swap",
+  "emptyRow"
+ ],
+ "47>0": [
+  "swap"
+ ],
+ "47>1": [
+  "toast"
+ ],
+ "48>4": [
+  "stu"
+ ],
+ "48>0": [
+  "swap"
+ ],
+ "49>4": [
+  "stu"
+ ],
+ "49>0": [
+  "swap"
+ ],
+ "49>1": [
+  "toast"
+ ],
+ "50>1": [
+  "toast"
+ ],
+ "51>4": [
+  "stu"
+ ],
+ "51>0": [
+  "swap"
+ ],
+ "53>1": [
+  "SHARED",
+  "toast"
+ ]
+}

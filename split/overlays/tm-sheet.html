@@ -1,0 +1,19 @@
+<aside id="tm-sheet" class="sheet" role="dialog" aria-modal="true" aria-labelledby="tm-title" hidden>
+  <div class="sheet-h">
+    <div><h2 id="tm-title"></h2><p class="muted" id="tm-sub"></p></div>
+    <button type="button" class="btn ghost icon sm" id="tm-x" aria-label="Kapat"><i data-i="x"></i></button>
+  </div>
+  <form class="sheet-b" id="tm-form" novalidate style="display:grid;gap:16px;align-content:start">
+    <div class="field"><label class="label" for="tm-n2">Ad soyad</label><input class="input" id="tm-n2" autocomplete="off"></div>
+    <div class="field"><label class="label" for="tm-m">E-posta</label><input class="input" id="tm-m" type="email" autocomplete="off"><span class="hint" id="tm-m-h"></span></div>
+    <fieldset class="scope"><legend class="label">Roller</legend>
+      <label class="opt" id="tm-r-own-w"><input type="checkbox" id="tm-r-own" disabled><span><b>Sahip</b><small class="muted" style="display:block">Plan, ekip ve hesap. Devretmek ayrı akıştır.</small></span></label>
+      <label class="opt"><input type="checkbox" id="tm-r-my"><span><b>Merkez yöneticisi</b><small class="muted" style="display:block">Merkezin tüm operasyon ve finans işleri.</small></span></label>
+      <label class="opt"><input type="checkbox" id="tm-r-st"><span><b>Personel</b><small class="muted" style="display:block">İzinleri İzinler sekmesinden ayarlanır.</small></span></label>
+    </fieldset>
+    <div class="field" id="tm-st-w"><label class="label" for="tm-st">Personel türü</label><select class="select" id="tm-st"><option>Resepsiyon</option><option>Operasyon</option></select></div>
+    <div><p class="sub">Etki</p><ul class="aff" id="tm-eff"></ul></div>
+    <p class="mg-warn" id="tm-err" hidden><i data-i="ban"></i><span></span></p>
+  </form>
+  <div class="sheet-f"><button type="button" class="btn ghost" id="tm-del" style="margin-right:auto">Daveti geri çek</button><button type="button" class="btn outline" id="tm-cancel">Vazgeç</button><button type="button" class="btn" id="tm-save" disabled>Kaydet</button></div>
+</aside>

@@ -1,0 +1,28 @@
+<aside id="ev-sheet" class="sheet" role="dialog" aria-modal="true" aria-labelledby="ev-title" hidden>
+  <div class="sheet-h">
+    <div><h2 id="ev-title"></h2><p class="muted" id="ev-sub"></p></div>
+    <button type="button" class="btn ghost icon sm" id="ev-x" aria-label="Kapat"><i data-i="x"></i></button>
+  </div>
+  <form class="sheet-b" id="ev-form" novalidate style="display:grid;gap:16px;align-content:start">
+    <div class="field"><label class="label" for="ev-t">Başlık</label><input class="input" id="ev-t" autocomplete="off" placeholder="Örn. Tango Milonga Atölyesi"></div>
+    <div class="field"><span class="label">Tür</span><div class="seg" role="group" aria-label="Tür" id="ev-type"><button type="button" data-v="atolye" aria-pressed="true">Atölye</button><button type="button" data-v="pratik" aria-pressed="false">Paketli Pratik</button></div><span class="hint" id="ev-type-h"></span></div>
+    <div class="form-grid two-col">
+      <div class="field" style="grid-column:1/-1"><label class="label" for="ev-d">Tarih</label><input class="input" id="ev-d" type="date"></div>
+      <div class="field"><label class="label" for="ev-s">Başlangıç</label><input class="input tnum" id="ev-s" type="time"></div>
+      <div class="field"><label class="label" for="ev-e">Bitiş</label><input class="input tnum" id="ev-e" type="time"></div>
+    </div>
+    <div class="field"><span class="label">Mekân</span><div class="seg" role="group" aria-label="Mekân" id="ev-loc"><button type="button" data-v="in" aria-pressed="true">Salon</button><button type="button" data-v="out" aria-pressed="false">Dış mekan</button></div></div>
+    <div class="form-grid two-col">
+      <div class="field" id="ev-room-w"><label class="label" for="ev-room">Salon</label><select class="select" id="ev-room"><option>Salon A</option><option>Salon B</option></select></div>
+      <div class="field"><label class="label" for="ev-cap">Kontenjan</label><input class="input tnum" id="ev-cap" inputmode="numeric"><span class="hint" id="ev-cap-h"></span></div>
+    </div>
+    <div class="opt-row" id="ev-unl-w" hidden><div><p class="t"><label for="ev-unl">Kontenjan sınırsız</label></p><p class="d">Yalnızca dış mekanda. Sınırsız etkinlikte doluluk uyarısı çıkmaz.</p></div><input type="checkbox" class="switch" id="ev-unl" role="switch"></div>
+    <div class="field" id="ev-fee-w"><label class="label" for="ev-fee">Ücret<span class="hint">₺</span></label><input class="input tnum" id="ev-fee" inputmode="numeric"></div>
+    <fieldset class="scope" id="ev-prods-w" hidden><legend class="label">Katılabilen ürünler</legend></fieldset>
+    <div class="field" id="ev-doc-w"><label class="label" for="ev-doc">Kayıt için belge<span class="hint">İsteğe bağlı</span></label><select class="select" id="ev-doc"><option value="">Belge istenmez</option><option>Atölye katılım şartları</option></select></div>
+    <fieldset class="scope" id="ev-duty"><legend class="label">Görevli eğitmenler</legend></fieldset>
+    <div><p class="sub">Etki</p><ul class="aff" id="ev-eff"></ul></div>
+    <p class="mg-warn" id="ev-err" hidden><i data-i="ban"></i><span></span></p>
+  </form>
+  <div class="sheet-f"><button type="button" class="btn outline" id="ev-cancel">Vazgeç</button><button type="button" class="btn" id="ev-save" disabled>Taslak kaydet</button></div>
+</aside>
